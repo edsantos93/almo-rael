@@ -28,6 +28,8 @@ for old in out.iterdir():
     if old.is_dir(): shutil.rmtree(old)
     else: old.unlink()
 shutil.copytree(ROOT / 'original/assets', out / 'assets')
+if (ROOT / 'public/assets').exists():
+    shutil.copytree(ROOT / 'public/assets', out / 'assets', dirs_exist_ok=True)
 
 def asset(name, content, extension):
     digest = hashlib.sha256(content.encode()).hexdigest()[:12]

@@ -8145,10 +8145,8 @@ document.querySelector("#root").innerHTML = `
         </div>
         <div class="hero-media">
           <div class="video-frame">
-            <video class="video-frame__video" autoplay muted loop playsinline preload="metadata" poster="/almo-rael/assets/videos/hero/poster.jpg">
-              <source src="/almo-rael/assets/videos/hero/hero.mp4" type="video/mp4" />
-            </video>
-            <span class="video-frame__badge">FACHADA · ESQUINA DA VIA</span>
+            <img class="hero-photo" src="/almo-rael/assets/images/hero/residencial-piscina.png" alt="Tela de LED residencial instalada à beira da piscina, com jardim e área de lazer ao redor" width="921" height="1228" fetchpriority="high" decoding="async" />
+            <span class="video-frame__badge">RESIDENCIAL OUTDOOR · PISCINA E LAZER</span>
           </div>
         </div>
       </div>

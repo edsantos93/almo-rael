@@ -221,6 +221,14 @@ body {
     0 24px 65px #0c57a12c,
     0 0 0 1px #166ac012;
 }
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
 .video-frame__badge {
   border-radius: 5px;
   font-size: 10px;
