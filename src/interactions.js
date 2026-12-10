@@ -121,3 +121,25 @@ export function setupSolutionCarousels(reducedMotion) {
     update();
   });
 }
+
+const escapePhotoText = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
+
+export function renderPhoto(photo, classes = "media") {
+  const src = escapePhotoText(photo.src);
+  const alt = escapePhotoText(photo.alt || photo.caption);
+  const fit = photo.fit === "contain" ? " photo-slide--contain" : "";
+  const position = escapePhotoText(photo.position || "50% 50%");
+  return `<figure class="${classes}${fit}"><a class="photo-link" href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar foto: ${alt}"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" style="object-position:${position}" /></a>${photo.caption ? `<figcaption>${escapePhotoText(photo.caption)}</figcaption>` : ""}</figure>`;
+}
+
+export function renderPhotoCarousel(id, label, photos) {
+  const name = escapePhotoText(label);
+  return `<div class="solution-carousel" role="region" aria-roledescription="carrossel" aria-label="${name}"><div class="solution-carousel__track" id="${id}" tabindex="0" aria-label="Fotos de ${name}. Deslize ou use as setas.">${photos.map((photo) => renderPhoto(photo)).join("")}</div><div class="carousel-controls"><span class="carousel-status" aria-live="polite">01 / ${String(photos.length).padStart(2, "0")}</span><span class="carousel-hint">Deslize para explorar</span><button type="button" data-prev aria-controls="${id}" aria-label="Foto anterior: ${name}">←</button><button type="button" data-next aria-controls="${id}" aria-label="Próxima foto: ${name}">→</button></div></div>`;
+}

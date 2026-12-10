@@ -1,0 +1,128 @@
+[
+  {
+    "asset": "assets/images/acervo/fachada.jpg",
+    "source_folder": "Fachada Out comercial",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "1d0848e94883b5d320b715e7f99936cc516202f2a60e7932674705f4f098c72e"
+  },
+  {
+    "asset": "assets/images/acervo/totem-slim.jpg",
+    "source_folder": "Totem Slim",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "c7cf3a73822560ee0930b328c53679052cf43d42eceda3356ae9af4897f7376b"
+  },
+  {
+    "asset": "assets/images/acervo/poste.png",
+    "source_folder": "Outdoor com poste",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "0de1de79e2fa878a1b11cf0dc5250dba56fead8775e70b0693ba09d7f3d76321"
+  },
+  {
+    "asset": "assets/images/acervo/slim-motion-bracci.png",
+    "source_folder": "SLIM MOTION",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "e16e76d4b247554c429435cb67beb904ee334e78e5c89574e843df30112e0ad6"
+  },
+  {
+    "asset": "assets/images/acervo/slim-motion-piscina.jpg",
+    "source_folder": "Produção própria / IGUI Conceito",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "0e72399bef55b331f08667fc4f43aa2c5659ea2433242ed08862a0ecbdddf2a0"
+  },
+  {
+    "asset": "assets/images/acervo/slim-motion-base.jpg",
+    "source_folder": "SLIM MOTION",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "586523f33ec424d7e9b92567276caee4e1e728b9787f6b947182082a41e3b5d7"
+  },
+  {
+    "asset": "assets/images/acervo/producao.jpg",
+    "source_folder": "Vídeos profissionais / Solda estrutura",
+    "kind": "video-frame",
+    "timestamp_seconds": 70.76,
+    "sha256": "86acf7ad75cb67a920392d10bfdbe31970d46ac4e6c02833ea7db3b350f159e3"
+  },
+  {
+    "asset": "assets/images/acervo/soldagem.jpg",
+    "source_folder": "Vídeos profissionais / Solda estrutura",
+    "kind": "video-frame",
+    "timestamp_seconds": 26.07,
+    "sha256": "c4d16ea2d4c1c91d1397441dc9a5b19ca290546faa00768e7867357c42f46161"
+  },
+  {
+    "asset": "assets/images/acervo/configuracao.jpg",
+    "source_folder": "Vídeos profissionais / Configuração notebook",
+    "kind": "video-frame",
+    "timestamp_seconds": 35.14,
+    "sha256": "fdee97607f9d1414e110d307b8752750892108a07d865dcf78f090462b501c63"
+  },
+  {
+    "asset": "assets/images/acervo/totem-robust.jpg",
+    "source_folder": "Totem Robust",
+    "kind": "video-frame",
+    "timestamp_seconds": 4.07,
+    "sha256": "300b1679aea9b464af46da9cb49261a17dccfe0fd3e1142ea352b77f1f338b48"
+  },
+  {
+    "asset": "assets/images/acervo/totem-slim-sem-borda.jpg",
+    "source_folder": "Totem Slim / BM Rio",
+    "kind": "video-frame",
+    "timestamp_seconds": 1.16,
+    "sha256": "ff78234c5041e5d5252e0b1bdc5c23fb45b678308965c5500359f713cde80718"
+  },
+  {
+    "asset": "assets/images/acervo/balcao-curvo.jpg",
+    "source_folder": "Produção própria / Balcão LED flexível",
+    "kind": "video-frame",
+    "timestamp_seconds": 6.63,
+    "sha256": "fcda94b3f32bb8d0d0fd39c06553f728ba8ea6aacd2107801c7989b7fc640225"
+  },
+  {
+    "asset": "assets/images/acervo/acabamento-acm.jpg",
+    "source_folder": "Produção própria / Widmen ACM",
+    "kind": "video-frame",
+    "timestamp_seconds": 3.28,
+    "sha256": "80687e6ef7a0aebae7d0b382df70a54e20ffd65466a26c01a032e58d275a789e"
+  },
+  {
+    "asset": "assets/images/acervo/casa-cor.jpg",
+    "source_folder": "Vídeos profissionais / Casa Cor Sophia Abraham",
+    "kind": "video-frame",
+    "timestamp_seconds": 6.43,
+    "sha256": "82beb0c11b8709e129fe8e953a055161b240416db59330a4e8716730852f6fee"
+  },
+  {
+    "asset": "assets/images/acervo/mastercasa-piscina.jpeg",
+    "source_folder": "Residencial Externa / Mastercasa 2025",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "b1af18efbdd1bafd1434bbff3b2f5e2641df2cb03a8b3bcefc416bc9c31082be"
+  },
+  {
+    "asset": "assets/images/acervo/mastercasa-home-cinema.jpeg",
+    "source_folder": "Residencial / Mastercasa Espaço Patrick Siqueira",
+    "kind": "photo",
+    "timestamp_seconds": null,
+    "sha256": "524560c812ebe207b378d5b805848a840a0ee59e31094270a4b22d8c630760ca"
+  },
+  {
+    "asset": "assets/images/acervo/dw-2025.jpg",
+    "source_folder": "DW! 2025 / Semana Design Casa Shopping",
+    "kind": "video-frame",
+    "timestamp_seconds": 0.735,
+    "sha256": "0323cc06ead32e3dadc5518ba9554b62236a1a7c5b0251315808b544cdb71c54"
+  },
+  {
+    "asset": "assets/images/acervo/isle-china.jpg",
+    "source_folder": "ISLE - China Alexandre",
+    "kind": "video-frame",
+    "timestamp_seconds": 0.915,
+    "sha256": "6705439531413935c4af0cae8e62f6612a20789108f97e7ce1051a5111cb73a1"
+  }
+]

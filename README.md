@@ -35,6 +35,7 @@ Abrir http://localhost:4173/almo-rael/.
 - `src/site.js`: bundle público formatado, estrutura da página e conteúdo. Mantém o runtime original de GSAP, ScrollTrigger e ScrollToPlugin.
 - `src/original.css`: estilos originais, somente formatados para leitura.
 - `src/visual-refresh.css`: alterações visuais e responsivas aplicadas sobre a base.
+- `src/acervo.css`: apresentação das imagens reais do acervo, ampliação, acabamentos e novos cards de portfólio.
 - `src/interactions.js`: carrosséis e formulário em uma etapa.
 - `original/assets/led-scene-B-cxDlzE.js`: cena técnica 3D original, preservada e contida em uma área própria.
 - `scripts/build.py`: build estático e verificação da integridade do acervo.
@@ -43,6 +44,8 @@ Abrir http://localhost:4173/almo-rael/.
 
 Os ajustes de texto, cores, brilho, navegação, organização e mobile foram aplicados; o bloco 3D interativo do topo foi removido conforme o PDF. Instalação e as quatro etapas de “Uma solução completa” foram mantidas. Confira o detalhamento em [project-notes/client-adjustments.md](project-notes/client-adjustments.md).
 
-**Imagens e vídeo:** a Hero agora usa a foto residencial com piscina enviada pelo usuário, em quadro horizontal com recorte por CSS que mantém a tela inteira e o ambiente. O arquivo recebido fica em `public/assets/images/hero/`, sem alteração na imagem; o vídeo anterior continua preservado no acervo original. Os carrosséis reutilizam o acervo já publicado; demais substituições e expansão fotográfica do portfólio aguardam novos arquivos. Os nomes de mostras/projetos do briefing foram incluídos sem inventar registros fotográficos.
+**Imagens e vídeo:** a Hero e a primeira imagem residencial mantêm a foto da piscina enviada pelo usuário. A curadoria do Drive acrescentou 18 arquivos reais em `public/assets/images/acervo/`, incluindo fotografias e frames de vídeos fornecidos pela cliente. Há imagens de produtos, produção, configuração, acabamentos e novos projetos identificados. As fotos verticais preservam o produto inteiro quando necessário e podem ser ampliadas. Origem e timestamps: [manifesto de mídia](project-notes/media-curation-2026-12-10.json). Alterações e pendências: [relatório da curadoria](project-notes/drive-photo-update-2026-12-10.md).
+
+**Backup antes do novo acervo:** branch `backup/pre-acervo-2026-12-10` e tag `backup-pre-acervo-2026-12-10` preservadas no commit `64b2eb0`.
 
 **Formulário:** os campos ficam visíveis em uma etapa. WhatsApp abre a mensagem preenchida para revisão e envio pelo visitante. A opção de e-mail abre o aplicativo de e-mail com destinatário, assunto e dados preenchidos; não representa envio automático nem confirmação de recebimento. Entrega por servidor exige uma integração de e-mail/formulário a configurar posteriormente. Nenhum dado é armazenado nesta prévia.

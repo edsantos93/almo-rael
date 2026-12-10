@@ -1,5 +1,7 @@
 # Ajustes da cliente — primeira rodada
 
+**Estado atual das fotos:** consulte o [relatório de aplicação do acervo](drive-photo-update-2026-12-10.md). Este documento preserva o histórico da primeira rodada.
+
 Base: PDF “AJUSTES SITE ALMO RAEL - VISUAL MOBILE”, referência visual e orientações do usuário. O usuário adiou todas as trocas de fotos e vídeo. Nenhuma imagem de banco, imagem gerada ou fotografia genérica foi apresentada como projeto da Almo Rael.
 
 | Item | Implementação | Material pendente |
