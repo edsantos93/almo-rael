@@ -8201,14 +8201,14 @@ document.querySelector("#root").innerHTML = `
         <article class="card">
           ${renderPhotoCarousel("solution-track-2", "Aplicações comerciais", [
             {
-              src: "/assets/images/acervo/fachada.jpg",
-              caption: "Fachada comercial · GayLussac",
-              position: "50% 62%",
-            },
-            {
               src: "/assets/images/acervo/poste.png",
               caption: "Tela outdoor com poste",
               position: "50% 15%",
+            },
+            {
+              src: "/assets/images/acervo/fachada.jpg",
+              caption: "Fachada comercial · GayLussac",
+              position: "50% 62%",
             },
             {
               src: "/assets/videos/hero/poster.jpg",
