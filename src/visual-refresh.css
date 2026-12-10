@@ -167,6 +167,16 @@ body {
     0 0 0 4px #e5324410,
     0 0 15px #e5324440;
 }
+/* Keep descenders inside both the animation mask and the text-gradient box.
+   Negative margins compensate the extra paint space without changing line spacing. */
+.hero .line-mask {
+  padding-bottom: .24em;
+  margin-bottom: -.24em;
+}
+.hero .line-mask > span {
+  padding-bottom: .16em;
+  margin-bottom: -.16em;
+}
 .hero .accent {
   color: #0757e9;
   background: linear-gradient(105deg, #0757e9, #0086c7 62%, #00a0c5);
@@ -1253,6 +1263,34 @@ body {
     min-height: 48px;
     min-width: 48px;
     justify-content: center;
+  }
+}
+/* Supporting labels also need to remain readable on a smartphone. */
+.hero-overline,
+.hero-location,
+.hero-bottom .mono,
+.carousel-status,
+.engineering-disclaimer,
+.technical-scale,
+.footer-bottom {
+  font-size: 11px;
+}
+.technical-scale span {
+  text-align: center;
+  line-height: 1.4;
+}
+.projetos .section-meta,
+.cases .section-meta,
+.engineering .section-meta,
+.contact .section-meta {
+  font-size: 11px;
+}
+@media (max-width: 800px) {
+  .engineering-visual .scene-host {
+    inset: 0 0 110px;
+  }
+  .technical-scale {
+    bottom: 62px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

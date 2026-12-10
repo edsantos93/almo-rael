@@ -8201,7 +8201,7 @@ document.querySelector("#root").innerHTML = `
       <div class="section-meta mono"><span>02 / PROJETOS ESPECIAIS</span><span>TECNOLOGIA FORA DO PADRÃO</span></div>
       <div class="section-heading"><h2 data-reveal>Tecnologia aplicada a<br/>ideias <em>fora do padrão.</em></h2><p data-reveal>Desenvolvimento e fabricação brasileira para ideias que vão além dos formatos convencionais.</p></div>
       <div class="gallery">${Tu.map(([a, e]) => `<figure class="tile"><img src="${a}" alt="${e}" loading="lazy" /><figcaption>${e}</figcaption></figure>`).join("")}</div>
-      <div class="special-applications"><p class="mono">SOB MEDIDA, TAMBÉM NO MOVIMENTO E NO FORMATO</p><div class="pill-group"><span class="pill">Sistema Lift</span><span class="pill">Slim Motion</span><span class="pill">Guarda-corpo de LED</span><span class="pill">LED para carro</span><span class="pill">Telas chanfradas</span><span class="pill">Telas curvas e flexíveis</span></div></div>
+      <div class="special-applications"><p class="mono">SOB MEDIDA, TAMBÉM NO MOVIMENTO E NO FORMATO</p><div class="pill-group"><span class="pill">Sistema Lift</span><span class="pill">Slim Motion</span><span class="pill">Guarda-corpo de LED</span><span class="pill">LED para carro</span><span class="pill">Tela chanfrada de shopping</span><span class="pill">Telas curvas e flexíveis</span></div></div>
     </section>
 
     <section class="diferenciais section light" id="diferenciais">
