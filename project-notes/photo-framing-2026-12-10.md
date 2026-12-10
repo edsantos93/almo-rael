@@ -4,6 +4,8 @@ Revisão da curadoria após o pedido de preencher as molduras, preservando a tel
 
 ## Seleção aplicada
 
+- **Hero (atualização posterior):** nova foto mais aberta enviada pelo usuário, com focal `50% 42%` em 16:10. A imagem anterior permanece no primeiro slide residencial. O card “Estruturas em alumínio” passou a usar uma ilustração autorizada. Detalhes em [Hero e estrutura de alumínio](hero-and-aluminum-2026-12-10.md).
+
 - **Residencial:** piscina enviada pelo usuário, home cinema, Mastercasa e Slim Motion IGUI. Tela e contexto preservados; piscina continua em primeiro.
 - **Comercial:** fachada GayLussac, tela com poste e fachada Esquina da Via. As fotos verticais dos totens não são usadas aqui porque perderiam parte do produto.
 - **Projetos sob medida:** tela chanfrada e túnel imersivo. Balcão curvo retirado por incompatibilidade do enquadramento disponível.

@@ -227,7 +227,7 @@ body {
   position: absolute;
   inset: 0;
   object-fit: cover;
-  object-position: 50% 32%;
+  object-position: 50% 42%;
 }
 .solution-carousel__track .pool-photo {
   object-position: 50% 32%;

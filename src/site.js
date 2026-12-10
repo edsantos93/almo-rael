@@ -8062,7 +8062,7 @@ const kn =
       "A qualidade começa na seleção dos LEDs, do fornecedor do sistema de configuração, das placas, fontes e demais componentes. Desenvolvimento e montagem sob controle da Almo Rael.",
     ],
     [
-      "/assets/images/acervo/soldagem.jpg",
+      "/assets/images/illustrative/estrutura-aluminio-painel.webp",
       "02",
       "Estruturas em alumínio",
       "Fabricação própria de estruturas em alumínio: leveza, resistência e acabamento definidos conforme cada projeto.",
@@ -8150,7 +8150,7 @@ document.querySelector("#root").innerHTML = `
         </div>
         <div class="hero-media">
           <div class="video-frame">
-            <img class="hero-photo" src="/assets/images/hero/residencial-piscina.png" alt="Tela de LED residencial instalada à beira da piscina, com jardim e área de lazer ao redor" width="921" height="1228" fetchpriority="high" decoding="async" />
+            <img class="hero-photo" src="/assets/images/hero/residencial-piscina-ampla.webp" alt="Painel de LED junto à piscina, com jardim, varanda e área de estar ao redor" width="921" height="1228" fetchpriority="high" decoding="async" />
             <span class="video-frame__badge">RESIDENCIAL OUTDOOR · PISCINA E LAZER</span>
           </div>
         </div>
@@ -8283,7 +8283,7 @@ document.querySelector("#root").innerHTML = `
     <section class="diferenciais section light" id="diferenciais">
       <div class="section-meta mono"><span>03 / DIFERENCIAIS</span><span>QUALIDADE DE DENTRO PARA FORA</span></div>
       <div class="section-heading"><h2 data-reveal>O que você vê começa<br/>onde você <em>não vê.</em></h2></div>
-      <div class="diff">${wu.map(([a, e, t, r]) => `<article class="diff__item">${renderPhoto({ src: a, alt: e === "01" ? "Produção de estruturas: operador executando soldagem" : e === "02" ? "Processo de soldagem da estrutura" : t, position: e === "01" ? "50% 65%" : e === "02" ? "50% 55%" : e === "05" ? "50% 25%" : "50% 50%" }, "media media--small")}<span class="diff__num">${e}</span><h3>${t}</h3><p>${r}</p></article>`).join("")}</div>
+      <div class="diff">${wu.map(([a, e, t, r]) => `<article class="diff__item">${renderPhoto({ src: a, alt: e === "01" ? "Produção de estruturas: operador executando soldagem" : e === "02" ? "Ilustração da estrutura traseira de um painel de LED, com perfis internos de alumínio e acabamento externo preto" : t, caption: e === "02" ? "Imagem ilustrativa" : undefined, position: e === "01" ? "50% 65%" : e === "05" ? "50% 25%" : "50% 50%" }, "media media--small")}<span class="diff__num">${e}</span><h3>${t}</h3><p>${r}</p></article>`).join("")}</div>
       <div class="finish-examples"><div class="finish-examples__head"><h3>Um acabamento para cada projeto.</h3><p>Borda aparente, sem borda aparente ou revestimento em ACM: o acabamento acompanha o seu projeto. Veja aplicações reais e toque na foto para ampliar.</p></div>${renderPhotoCarousel(
         "finish-track",
         "Opções de acabamento",
