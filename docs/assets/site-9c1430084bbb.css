@@ -2172,6 +2172,9 @@ body {
   object-fit: cover;
   object-position: 50% 32%;
 }
+.solution-carousel__track .pool-photo {
+  object-position: 50% 32%;
+}
 .video-frame__badge {
   border-radius: 5px;
   font-size: 10px;
