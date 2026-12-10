@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   isBrazilPhone,
   quoteMessage,
-  quoteDestination,
+  quoteWhatsAppDestination,
+  quoteEmailPayload,
 } from "../src/interactions.js";
 
 test("Brazilian phone validation accepts formatted numbers and rejects invalid DDD", () => {
@@ -39,11 +40,13 @@ test("both channels retain installation details and safely encode message text",
   assert.match(message, /Bairro: São José/);
   assert.match(message, /Cidade: Rio \/ RJ/);
   assert.match(message, /Altura aproximada: A definir/);
-  const whatsapp = new URL(quoteDestination("whatsapp", data));
+  const whatsapp = new URL(quoteWhatsAppDestination(data));
   assert.equal(whatsapp.hostname, "wa.me");
   assert.equal(whatsapp.pathname, "/5521999473143");
   assert.equal(whatsapp.searchParams.get("text"), message);
-  const email = new URL(quoteDestination("email", data));
-  assert.equal(email.pathname, "vendas@almorael.com.br");
-  assert.equal(email.searchParams.get("body"), message);
+  const email = quoteEmailPayload(data);
+  assert.equal(email.email, "teste@example.com");
+  assert.equal(email["Bairro da instalação"], "São José");
+  assert.equal(email["Cidade da instalação"], "Rio / RJ");
+  assert.equal(email.message, "LED? azul & vermelho #1");
 });

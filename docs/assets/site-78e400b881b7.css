@@ -2130,6 +2130,15 @@ body {
 .hero-description {
   color: #4a617b;
   font-size: 15px;
+  max-width: none;
+}
+.hero-description__sentence {
+  display: block;
+}
+@media (min-width: 1101px) {
+  .hero-description__sentence {
+    white-space: nowrap;
+  }
 }
 .hero-description strong {
   color: #173e68;
@@ -2757,6 +2766,29 @@ body {
 }
 .form__status:empty {
   display: none;
+}
+.form__status[data-state="error"] {
+  color: #b42318;
+}
+.form__status[data-state="success"] {
+  color: #166534;
+}
+.form .form__honeypot {
+  display: none;
+}
+.form[aria-busy="true"] .button {
+  cursor: wait;
+  opacity: 0.65;
+}
+.form__privacy {
+  margin-top: 10px;
+  color: #546e86;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.form__privacy a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .form__error {
   color: #b9233a;

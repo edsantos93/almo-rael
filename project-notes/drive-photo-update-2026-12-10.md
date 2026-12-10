@@ -32,7 +32,7 @@ Foram adicionados 18 arquivos de imagem. As fotografias verticais de produtos us
 1. **Teto curvo, Sistema Lift e guarda-corpo de LED:** não localizados com identificação suficiente no acervo examinado. Globo de LED também não foi localizado; era uma sugestão visual do item 06, não deve ser inventado.
 2. **Novos eventos do portfólio:** registros identificados de Morar Mais, Black Home Sul, DW! 2026, Drift Rio 2025 e Expo Franchising ABF 2024/2025/2026. Os nomes continuam no índice do briefing; não foram acompanhados de imagens de outros eventos.
 3. **Qualidade opcional de Configuração:** uma foto mais aberta e clara de técnico + software + tela melhoraria o registro atual, mas a imagem real disponível já foi aplicada.
-4. **Envio de orçamento por e-mail (17):** continua pendente a integração de recebimento direto; o botão atual abre o aplicativo do visitante e informa essa limitação.
+4. **Envio de orçamento por e-mail (17):** integração direta com FormSubmit preparada posteriormente. O usuário pediu para não enviar teste nem ativação nesta etapa; faltam confirmação da caixa e teste real de recebimento. Estado atual em [envio do formulário](form-delivery-2026-12-10.md).
 5. **Revisão futura dos textos (14):** somente quando a cliente enviar a redação revisada, como prevê o PDF.
 
 ## Verificação

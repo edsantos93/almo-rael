@@ -37,11 +37,58 @@ export function quoteMessage(data) {
   ].join("\n");
 }
 
-export function quoteDestination(channel, data) {
+export function quoteWhatsAppDestination(data) {
   const body = encodeURIComponent(quoteMessage(data));
-  return channel === "whatsapp"
-    ? `https://wa.me/5521999473143?text=${body}`
-    : `mailto:vendas@almorael.com.br?subject=${encodeURIComponent("Solicitação de orçamento — Almo Rael")}&body=${body}`;
+  return `https://wa.me/5521999473143?text=${body}`;
+}
+
+export const QUOTE_EMAIL_ENDPOINT =
+  "https://formsubmit.co/ajax/vendas@almorael.com.br";
+
+export function quoteEmailPayload(data) {
+  const value = (name) => String(data.get(name) ?? "").trim();
+  return {
+    name: value("name"),
+    email: value("email"),
+    "Telefone / WhatsApp": value("phone"),
+    "Bairro da instalação": value("neighborhood"),
+    "Cidade da instalação": value("city"),
+    "Aplicação da tela": value("application"),
+    "Altura aproximada": value("height") ? `${value("height")} m` : "A definir",
+    "Largura aproximada": value("width") ? `${value("width")} m` : "A definir",
+    message: value("message") || "Gostaria de orientação da equipe.",
+    _subject: "Solicitação de orçamento — Almo Rael",
+    _template: "table",
+    _url: "https://edsantos93.github.io/almo-rael/",
+    _honey: value("company_website"),
+  };
+}
+
+export async function sendQuoteEmail(data, fetchImpl = globalThis.fetch) {
+  const payload = quoteEmailPayload(data);
+  if (payload._honey) throw new Error("Invalid form submission.");
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetchImpl(QUOTE_EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      credentials: "omit",
+      cache: "no-store",
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error("Email service rejected the request.");
+    const result = await response.json();
+    if (
+      !(result?.success === true || result?.success === "true") ||
+      /activat/i.test(String(result?.message ?? ""))
+    )
+      throw new Error("Email submission was not confirmed.");
+    return result;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 export function setupQuoteForm() {
@@ -49,6 +96,8 @@ export function setupQuoteForm() {
   if (!form) return;
   const phone = form.elements.phone;
   const status = form.querySelector(".form__status");
+  const emailButton = form.querySelector('[value="email"]');
+  let sending = false;
   const validatePhone = () =>
     phone.setCustomValidity(
       phone.value && !isBrazilPhone(phone.value)
@@ -57,24 +106,59 @@ export function setupQuoteForm() {
     );
   phone.addEventListener("input", validatePhone);
   form.addEventListener("input", () => {
-    status.textContent = "";
+    if (!sending) {
+      status.textContent = "";
+      delete status.dataset.state;
+    }
   });
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
     validatePhone();
     if (!form.reportValidity()) return;
     const channel =
       event.submitter?.value === "whatsapp" ? "whatsapp" : "email";
-    const destination = quoteDestination(channel, new FormData(form));
+    const data = new FormData(form);
     if (channel === "whatsapp") {
+      delete status.dataset.state;
       status.textContent =
         "Continue no WhatsApp para revisar e enviar sua solicitação.";
+      const destination = quoteWhatsAppDestination(data);
       const opened = window.open(destination, "_blank", "noopener,noreferrer");
       if (opened) opened.opener = null;
-    } else {
+      return;
+    }
+
+    sending = true;
+    const controls = [
+      ...form.querySelectorAll("input, select, textarea, button"),
+    ].map((control) => [control, control.disabled]);
+    const originalButton = emailButton.innerHTML;
+    controls.forEach(([control]) => {
+      control.disabled = true;
+    });
+    form.setAttribute("aria-busy", "true");
+    emailButton.textContent = "Enviando…";
+    status.dataset.state = "sending";
+    status.textContent = "Enviando sua solicitação…";
+    try {
+      await sendQuoteEmail(data);
+      form.reset();
+      phone.setCustomValidity("");
+      status.dataset.state = "success";
       status.textContent =
-        "Revise e envie no seu aplicativo de e-mail. Se ele não abrir, use o WhatsApp ou escreva para vendas@almorael.com.br.";
-      window.location.href = destination;
+        "Solicitação enviada! A equipe da Almo Rael retornará pelo contato informado.";
+    } catch {
+      status.dataset.state = "error";
+      status.textContent =
+        "Não foi possível confirmar o envio. Seus dados foram mantidos. Tente novamente ou continue pelo WhatsApp.";
+    } finally {
+      controls.forEach(([control, disabled]) => {
+        control.disabled = disabled;
+      });
+      emailButton.innerHTML = originalButton;
+      form.removeAttribute("aria-busy");
+      sending = false;
     }
   });
 }
