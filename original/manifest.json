@@ -1,0 +1,198 @@
+{
+  "source": "https://almorael.vercel.app/",
+  "captured_at": "2026-12-10T20:18:41.604786+00:00",
+  "archive_type": "Unmodified public production responses, not unpublished development source",
+  "files": [
+    {
+      "path": "assets/favicon.png",
+      "url": "https://almorael.vercel.app/assets/favicon.png",
+      "final_url": "https://almorael.vercel.app/assets/favicon.png",
+      "bytes": 176129,
+      "sha256": "186c5b3d2b6843ca19422370c378d0d70612609f1679fcda186dbdc8995127a6",
+      "content_type": "image/png"
+    },
+    {
+      "path": "assets/images/comercial/natuzzi-vitrine.jpg",
+      "url": "https://almorael.vercel.app/assets/images/comercial/natuzzi-vitrine.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/comercial/natuzzi-vitrine.jpg",
+      "bytes": 498016,
+      "sha256": "cde1daa101bd36e4f17b9782a17fc93e4b8620e4d526c3f350c553ffa249d67c",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/comercial/natuzzi.jpg",
+      "url": "https://almorael.vercel.app/assets/images/comercial/natuzzi.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/comercial/natuzzi.jpg",
+      "bytes": 512498,
+      "sha256": "998de3f313c0c9bf7bc3b5b31383bac300de655ae07e20a5ab3c5e4e54a96f55",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/comercial/totem.jpg",
+      "url": "https://almorael.vercel.app/assets/images/comercial/totem.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/comercial/totem.jpg",
+      "bytes": 109781,
+      "sha256": "5a9b27faaa2c218f57ae11710ed52992179181e32143299ee393ba6fc1f85db6",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/diferenciais/componentes.jpg",
+      "url": "https://almorael.vercel.app/assets/images/diferenciais/componentes.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/diferenciais/componentes.jpg",
+      "bytes": 90181,
+      "sha256": "2aba9a2bbad9627085fc08a82a833f78e55e533cef9c40a4d06553f371d4d81e",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/diferenciais/config.jpg",
+      "url": "https://almorael.vercel.app/assets/images/diferenciais/config.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/diferenciais/config.jpg",
+      "bytes": 66323,
+      "sha256": "a515bd8721a1de1adb65382c9b1f285356886ba0f7b5ff486263227615528fa5",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/diferenciais/fabrica.jpg",
+      "url": "https://almorael.vercel.app/assets/images/diferenciais/fabrica.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/diferenciais/fabrica.jpg",
+      "bytes": 27062,
+      "sha256": "6f1d0e670f573ecac8d65c0c15e37184fe08d7c3328f756795d50a561f31000b",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/diferenciais/instalacao.jpg",
+      "url": "https://almorael.vercel.app/assets/images/diferenciais/instalacao.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/diferenciais/instalacao.jpg",
+      "bytes": 118252,
+      "sha256": "357b51a93dd83afa8ec01e3f59bb81dae9353219d5ab1de30271717bcd1c54ee",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/diferenciais/solda.jpg",
+      "url": "https://almorael.vercel.app/assets/images/diferenciais/solda.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/diferenciais/solda.jpg",
+      "bytes": 106861,
+      "sha256": "caf197b8b6416e4ead305fffcacd8f9bb70095c167428201b1fc788552cf9676",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/projetos-especiais/carro.jpg",
+      "url": "https://almorael.vercel.app/assets/images/projetos-especiais/carro.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/projetos-especiais/carro.jpg",
+      "bytes": 56793,
+      "sha256": "cf1b173b4cdac269cd2950730ca24503da5782dab7be6a28e1eba1b14ed65944",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/projetos-especiais/chanfrada.jpg",
+      "url": "https://almorael.vercel.app/assets/images/projetos-especiais/chanfrada.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/projetos-especiais/chanfrada.jpg",
+      "bytes": 151611,
+      "sha256": "24fdd0d6f32db0ae69ba6866b13e19c0a3869d956c836a5e510eff56f19141ee",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/projetos-especiais/museu-telas.jpg",
+      "url": "https://almorael.vercel.app/assets/images/projetos-especiais/museu-telas.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/projetos-especiais/museu-telas.jpg",
+      "bytes": 26561,
+      "sha256": "777f118ceaab23f3dd7c7a2fb4b9f0b31b8bf4b1670a8de29756c1277be92732",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/projetos-especiais/museu-telas6.jpg",
+      "url": "https://almorael.vercel.app/assets/images/projetos-especiais/museu-telas6.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/projetos-especiais/museu-telas6.jpg",
+      "bytes": 119172,
+      "sha256": "c983eee66a438c2834a63fec6bb10cb8bae928579b7f81b6671ea2716af4dfde",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/projetos-especiais/museu-tunel.jpg",
+      "url": "https://almorael.vercel.app/assets/images/projetos-especiais/museu-tunel.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/projetos-especiais/museu-tunel.jpg",
+      "bytes": 212663,
+      "sha256": "5a9cd3002fa6b71f3bb2bde2fa010ebe323cb23988756e678be3c77c07ae047e",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/residencial/home-cinema.jpg",
+      "url": "https://almorael.vercel.app/assets/images/residencial/home-cinema.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/residencial/home-cinema.jpg",
+      "bytes": 277773,
+      "sha256": "5b7a8baae9291e6cbf9c4cd9578a0f20e9f7fe76a2961fcb25cdc39a0bd62301",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/images/residencial/outdoor-mastercasa.jpg",
+      "url": "https://almorael.vercel.app/assets/images/residencial/outdoor-mastercasa.jpg",
+      "final_url": "https://almorael.vercel.app/assets/images/residencial/outdoor-mastercasa.jpg",
+      "bytes": 177624,
+      "sha256": "4c1be341cf12a8890e7873112763501070aa411f004d7578ce8cb64fab0d50a4",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "assets/index-7sufMsN2.js",
+      "url": "https://almorael.vercel.app/assets/index-7sufMsN2.js",
+      "final_url": "https://almorael.vercel.app/assets/index-7sufMsN2.js",
+      "bytes": 149170,
+      "sha256": "1e599139d23bdf392b90e996c4b3ac06dcc40c6660151cbb360b51f6491571ba",
+      "content_type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/index-BaZq3PEY.css",
+      "url": "https://almorael.vercel.app/assets/index-BaZq3PEY.css",
+      "final_url": "https://almorael.vercel.app/assets/index-BaZq3PEY.css",
+      "bytes": 26062,
+      "sha256": "530b8e06a907c7bbae9e00d071f531d89d2715b63976c8e87d568eb3c031c336",
+      "content_type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "assets/led-scene-B-cxDlzE.js",
+      "url": "https://almorael.vercel.app/assets/led-scene-B-cxDlzE.js",
+      "final_url": "https://almorael.vercel.app/assets/led-scene-B-cxDlzE.js",
+      "bytes": 487058,
+      "sha256": "6a024f302cec5af38a9349ef07cb52f721362e66d131d9ef317b0f4f724e873b",
+      "content_type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/logo-letra.png",
+      "url": "https://almorael.vercel.app/assets/logo-letra.png",
+      "final_url": "https://almorael.vercel.app/assets/logo-letra.png",
+      "bytes": 52854,
+      "sha256": "38b32c94a6514b5306052bce71fb2fb51d69f6a82e6e86490928a73d7400732f",
+      "content_type": "image/png"
+    },
+    {
+      "path": "assets/videos/hero/hero.mp4",
+      "url": "https://almorael.vercel.app/assets/videos/hero/hero.mp4",
+      "final_url": "https://almorael.vercel.app/assets/videos/hero/hero.mp4",
+      "bytes": 2433406,
+      "sha256": "95ce5f274afa336ffbd9fdc09923e07aeefaff0d9e74f8f0cf13c721648cc153",
+      "content_type": "video/mp4"
+    },
+    {
+      "path": "assets/videos/hero/poster.jpg",
+      "url": "https://almorael.vercel.app/assets/videos/hero/poster.jpg",
+      "final_url": "https://almorael.vercel.app/assets/videos/hero/poster.jpg",
+      "bytes": 337746,
+      "sha256": "9296797bee85c15ec1b826dcb93cdbf83448b3d50c6865b66221f5952eb89e85",
+      "content_type": "image/jpeg"
+    },
+    {
+      "path": "index.html",
+      "url": "https://almorael.vercel.app/",
+      "final_url": "https://almorael.vercel.app/",
+      "bytes": 1729,
+      "sha256": "ebb6283eccfe2dc41da2c24f76b7cae8e4e7b599fe4a1958837096bd6f63d69e",
+      "content_type": "text/html; charset=utf-8"
+    }
+  ],
+  "file_count": 23,
+  "total_bytes": 6215325,
+  "external_font_dependencies": [
+    "https://fonts.googleapis.com",
+    "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "https://fonts.gstatic.com"
+  ]
+}
