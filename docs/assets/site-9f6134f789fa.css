@@ -3300,28 +3300,14 @@ body {
   outline-offset: -4px;
 }
 
-.photo-slide--contain,
-.tile--contain,
-.light .photo-slide--contain,
-.light .tile--contain {
-  background: linear-gradient(135deg, #e5f2fc, #c9e5f7);
+.photo-link img {
+  object-fit: cover;
 }
 
-.photo-slide--contain img,
-.tile--contain img {
-  object-fit: contain;
-}
-
-.photo-slide--contain:hover img,
-.tile--contain:hover img {
+/* Reviewed focal windows must remain intact when the pointer enters a photo. */
+.media:hover .photo-link img,
+.tile:hover .photo-link img {
   transform: none;
-}
-
-.projetos .tile--contain,
-.projetos .photo-slide--contain,
-.cases .tile--contain,
-.cases .photo-slide--contain {
-  background: linear-gradient(135deg, #10497f, #082e59);
 }
 
 .finish-examples {
@@ -3430,7 +3416,7 @@ body {
 }
 
 .evolution-visit .media img {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .evolution-visit .media:hover img {

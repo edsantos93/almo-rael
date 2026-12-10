@@ -134,9 +134,8 @@ const escapePhotoText = (value) =>
 export function renderPhoto(photo, classes = "media") {
   const src = escapePhotoText(photo.src);
   const alt = escapePhotoText(photo.alt || photo.caption);
-  const fit = photo.fit === "contain" ? " photo-slide--contain" : "";
   const position = escapePhotoText(photo.position || "50% 50%");
-  return `<figure class="${classes}${fit}"><a class="photo-link" href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar foto: ${alt}"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" style="object-position:${position}" /></a>${photo.caption ? `<figcaption>${escapePhotoText(photo.caption)}</figcaption>` : ""}</figure>`;
+  return `<figure class="${classes}"><a class="photo-link" href="${src}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar foto: ${alt}"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" style="object-position:${position}" /></a>${photo.caption ? `<figcaption>${escapePhotoText(photo.caption)}</figcaption>` : ""}</figure>`;
 }
 
 export function renderPhotoCarousel(id, label, photos) {

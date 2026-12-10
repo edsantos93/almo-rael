@@ -95,7 +95,16 @@
     "source_folder": "Vídeos profissionais / Casa Cor Sophia Abraham",
     "kind": "video-frame",
     "timestamp_seconds": 6.43,
-    "sha256": "82beb0c11b8709e129fe8e953a055161b240416db59330a4e8716730852f6fee"
+    "sha256": "82beb0c11b8709e129fe8e953a055161b240416db59330a4e8716730852f6fee",
+    "superseded_by": "assets/images/acervo/casa-cor-reenquadrada.jpg"
+  },
+  {
+    "asset": "assets/images/acervo/casa-cor-reenquadrada.jpg",
+    "source_folder": "Vídeos profissionais / Casa Cor Sophia Abraham",
+    "kind": "video-frame",
+    "timestamp_seconds": 0.86,
+    "sha256": "78c183d9629d70558b587d6f67fb62ed71edf3db810532835b3a006e33c420d4",
+    "selection_reason": "Quadro com a tela inteira, compatível com o card 4:3."
   },
   {
     "asset": "assets/images/acervo/mastercasa-piscina.jpeg",

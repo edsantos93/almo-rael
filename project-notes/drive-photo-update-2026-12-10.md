@@ -1,5 +1,7 @@
 # Curadoria e aplicação do acervo — 10/12/2026
 
+> Registro da primeira aplicação do acervo. A seleção e o tratamento de fotos verticais descritos abaixo foram revistos após o feedback do usuário. O estado atual está em [Seleção e enquadramentos](photo-framing-2026-12-10.md): cards preenchidos, sem faixas e sem distorção, com retratos incompatíveis retirados dos carrosséis gerais.
+
 ## Backup preservado
 
 Branch `backup/pre-acervo-2026-12-10` e tag `backup-pre-acervo-2026-12-10` continuam no commit `64b2eb03b22e90ed5655d2d937f31462664b33e1`, com a foto da piscina na Hero e no início do carrossel residencial. O ZIP local anterior não foi alterado. O arquivo `original/manifest.json` continua validando os 23 arquivos da versão Vercel original.

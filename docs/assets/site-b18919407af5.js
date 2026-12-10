@@ -3,7 +3,7 @@ import {
   setupSolutionCarousels,
   renderPhoto,
   renderPhotoCarousel,
-} from "./interactions-7e05c4a4324f.js";
+} from "./interactions-e6387a52e108.js";
 
 (function () {
   const e = document.createElement("link").relList;
@@ -8180,11 +8180,12 @@ document.querySelector("#root").innerHTML = `
             {
               src: "/almo-rael/assets/images/residencial/outdoor-mastercasa.jpg",
               caption: "Outdoor residencial · Mastercasa",
+              position: "50% 40%",
             },
             {
               src: "/almo-rael/assets/images/acervo/slim-motion-piscina.jpg",
               caption: "Slim Motion · IGUI Conceito",
-              fit: "contain",
+              position: "50% 12%",
             },
           ])}
           <div class="card__body">
@@ -8205,24 +8206,13 @@ document.querySelector("#root").innerHTML = `
               position: "50% 62%",
             },
             {
-              src: "/almo-rael/assets/images/acervo/totem-robust.jpg",
-              caption: "Totem Robust · outdoor",
-              fit: "contain",
-            },
-            {
-              src: "/almo-rael/assets/images/acervo/totem-slim.jpg",
-              caption: "Totem Slim",
-              fit: "contain",
-            },
-            {
               src: "/almo-rael/assets/images/acervo/poste.png",
               caption: "Tela outdoor com poste",
-              fit: "contain",
+              position: "50% 15%",
             },
             {
-              src: "/almo-rael/assets/images/acervo/totem-slim-sem-borda.jpg",
-              caption: "Totem Slim em ambiente comercial",
-              fit: "contain",
+              src: "/almo-rael/assets/videos/hero/poster.jpg",
+              caption: "Fachada comercial · Esquina da Via",
             },
           ])}
           <div class="card__body">
@@ -8234,11 +8224,6 @@ document.querySelector("#root").innerHTML = `
         </article>
         <article class="card">
           ${renderPhotoCarousel("solution-track-3", "Projetos sob medida", [
-            {
-              src: "/almo-rael/assets/images/acervo/balcao-curvo.jpg",
-              caption: "Balcão curvo · LED flexível",
-              fit: "contain",
-            },
             {
               src: "/almo-rael/assets/images/projetos-especiais/chanfrada.jpg",
               caption: "Tela chanfrada",
@@ -8266,12 +8251,7 @@ document.querySelector("#root").innerHTML = `
         {
           src: "/almo-rael/assets/images/acervo/slim-motion-bracci.png",
           caption: "Slim Motion · BRACCI Casa Shopping",
-          position: "50% 40%",
-        },
-        {
-          src: "/almo-rael/assets/images/acervo/balcao-curvo.jpg",
-          caption: "Balcão curvo de LED",
-          fit: "contain",
+          position: "50% 52%",
         },
         {
           src: "/almo-rael/assets/images/projetos-especiais/museu-tunel.jpg",
@@ -8286,9 +8266,13 @@ document.querySelector("#root").innerHTML = `
           caption: "LED no carro",
         },
         {
-          src: "/almo-rael/assets/images/acervo/slim-motion-base.jpg",
-          caption: "Slim Motion · base com rodinhas",
-          fit: "contain",
+          src: "/almo-rael/assets/images/acervo/slim-motion-piscina.jpg",
+          caption: "Slim Motion · IGUI Conceito",
+          position: "50% 12%",
+        },
+        {
+          src: "/almo-rael/assets/images/projetos-especiais/museu-telas6.jpg",
+          caption: "Experiência imersiva · Museu do Amanhã",
         },
       ]
         .map((photo) => renderPhoto(photo, "tile"))
@@ -8299,25 +8283,25 @@ document.querySelector("#root").innerHTML = `
     <section class="diferenciais section light" id="diferenciais">
       <div class="section-meta mono"><span>03 / DIFERENCIAIS</span><span>QUALIDADE DE DENTRO PARA FORA</span></div>
       <div class="section-heading"><h2 data-reveal>O que você vê começa<br/>onde você <em>não vê.</em></h2></div>
-      <div class="diff">${wu.map(([a, e, t, r]) => `<article class="diff__item">${renderPhoto({ src: a, alt: e === "01" ? "Produção de estruturas: operador executando soldagem" : e === "02" ? "Processo de soldagem da estrutura" : t, fit: e === "05" ? "contain" : "cover", position: e === "01" ? "50% 65%" : e === "02" ? "50% 55%" : "50% 50%" }, "media media--small")}<span class="diff__num">${e}</span><h3>${t}</h3><p>${r}</p></article>`).join("")}</div>
+      <div class="diff">${wu.map(([a, e, t, r]) => `<article class="diff__item">${renderPhoto({ src: a, alt: e === "01" ? "Produção de estruturas: operador executando soldagem" : e === "02" ? "Processo de soldagem da estrutura" : t, position: e === "01" ? "50% 65%" : e === "02" ? "50% 55%" : e === "05" ? "50% 25%" : "50% 50%" }, "media media--small")}<span class="diff__num">${e}</span><h3>${t}</h3><p>${r}</p></article>`).join("")}</div>
       <div class="finish-examples"><div class="finish-examples__head"><h3>Um acabamento para cada projeto.</h3><p>Conheça aplicações reais com borda aparente, sem borda aparente e revestimento em ACM. Toque na foto para ampliar.</p></div>${renderPhotoCarousel(
         "finish-track",
         "Opções de acabamento",
         [
           {
             src: "/almo-rael/assets/images/acervo/totem-robust.jpg",
-            caption: "Borda aparente · Totem Robust",
-            fit: "contain",
+            caption: "Detalhe da borda aparente · Totem Robust",
+            position: "50% 0%",
           },
           {
             src: "/almo-rael/assets/images/acervo/totem-slim-sem-borda.jpg",
-            caption: "Sem borda aparente · Totem Slim",
-            fit: "contain",
+            caption: "Detalhe sem borda aparente · Totem Slim",
+            position: "50% 35%",
           },
           {
             src: "/almo-rael/assets/images/acervo/acabamento-acm.jpg",
-            caption: "Revestimento em ACM · Widmen",
-            fit: "contain",
+            caption: "Detalhe do revestimento em ACM · Widmen",
+            position: "50% 28%",
           },
         ],
       )}</div>
@@ -8362,7 +8346,7 @@ document.querySelector("#root").innerHTML = `
         brand: "MASTERCASA 2025",
         title: "Espaço Rodolfo",
         copy: "Tela de LED outdoor integrada ao espaço de piscina e lazer.",
-        fit: "contain",
+        position: "50% 40%",
       },
       {
         src: "/almo-rael/assets/images/acervo/mastercasa-home-cinema.jpeg",
@@ -8376,19 +8360,19 @@ document.querySelector("#root").innerHTML = `
         brand: "DW! 2025",
         title: "Semana Design · Casa Shopping",
         copy: "Tecnologia LED presente no espaço da semana de design.",
-        fit: "contain",
+        position: "50% 39%",
       },
       {
-        src: "/almo-rael/assets/images/acervo/casa-cor.jpg",
+        src: "/almo-rael/assets/images/acervo/casa-cor-reenquadrada.jpg",
         brand: "CASA COR",
         title: "Sophia Abraham",
         copy: "Tela touch integrada ao ambiente do projeto.",
-        fit: "contain",
+        position: "50% 25%",
       },
     ]
       .map(
         (photo) =>
-          `<article class="portfolio-card">${renderPhoto({ src: photo.src, alt: photo.brand + " · " + photo.title, fit: photo.fit, position: photo.position }, "media")}<div class="portfolio-card__body"><span class="portfolio-card__eyebrow mono">${photo.brand}</span><h3>${photo.title}</h3><p>${photo.copy}</p></div></article>`,
+          `<article class="portfolio-card">${renderPhoto({ src: photo.src, alt: photo.brand + " · " + photo.title, position: photo.position }, "media")}<div class="portfolio-card__body"><span class="portfolio-card__eyebrow mono">${photo.brand}</span><h3>${photo.title}</h3><p>${photo.copy}</p></div></article>`,
       )
       .join(
         "",
@@ -8413,7 +8397,7 @@ document.querySelector("#root").innerHTML = `
       <p class="form__hint">* Campos obrigatórios. Por e-mail, abrimos a solicitação no seu aplicativo de e-mail. No WhatsApp, você revisa a mensagem antes de enviar.</p>
       <p class="form__status" role="status" aria-live="polite"></p>
     </form></div></section>
-  <section class="evolution section light" id="evolucao" aria-labelledby="evolution-heading"><div class="section-meta mono"><span>SEMPRE EM MOVIMENTO</span><span>PESQUISA · APRENDIZADO · EVOLUÇÃO</span></div><div class="section-heading"><h2 id="evolution-heading" data-reveal>A próxima ideia<br/>começa com <em>curiosidade.</em></h2><p data-reveal>Do Rio de Janeiro para projetos em todo o Brasil. Um olhar atento ao mundo para desenvolver soluções que fazem sentido no seu espaço.</p></div><div class="evolution-visit">${renderPhoto({ src: "/almo-rael/assets/images/acervo/isle-china.jpg", alt: "Feira de tecnologia LED ISLE, na China", fit: "contain" }, "media")}<div><span class="mono">ISLE · CHINA</span><h3>Repertório que atravessa fronteiras.</h3><p>Registro do acervo da Almo Rael em uma feira internacional de tecnologia LED. Pesquisa e contato com novas aplicações ampliam as possibilidades dos projetos desenvolvidos no Brasil.</p></div></div><div class="evolution-grid"><article><span class="mono">01 / REPERTÓRIO</span><h3>Olhar para o mundo.</h3><p>Viagens e feiras internacionais ampliam o contato com novas tecnologias, materiais e possibilidades para o LED.</p></article><article><span class="mono">02 / APRENDIZADO</span><h3>Aprender para criar.</h3><p>Pesquisa e troca de conhecimento alimentam o desenvolvimento e a evolução contínua das nossas soluções.</p></article><article><span class="mono">03 / FABRICAÇÃO BRASILEIRA</span><h3>Trazer para o seu projeto.</h3><p>Desenvolvimento e fabricação própria no Rio de Janeiro, com instalação e suporte para atender todo o território nacional.</p></article></div></section>
+  <section class="evolution section light" id="evolucao" aria-labelledby="evolution-heading"><div class="section-meta mono"><span>SEMPRE EM MOVIMENTO</span><span>PESQUISA · APRENDIZADO · EVOLUÇÃO</span></div><div class="section-heading"><h2 id="evolution-heading" data-reveal>A próxima ideia<br/>começa com <em>curiosidade.</em></h2><p data-reveal>Do Rio de Janeiro para projetos em todo o Brasil. Um olhar atento ao mundo para desenvolver soluções que fazem sentido no seu espaço.</p></div><div class="evolution-visit">${renderPhoto({ src: "/almo-rael/assets/images/acervo/isle-china.jpg", alt: "Feira de tecnologia LED ISLE, na China", position: "50% 50%" }, "media")}<div><span class="mono">ISLE · CHINA</span><h3>Repertório que atravessa fronteiras.</h3><p>Registro do acervo da Almo Rael em uma feira internacional de tecnologia LED. Pesquisa e contato com novas aplicações ampliam as possibilidades dos projetos desenvolvidos no Brasil.</p></div></div><div class="evolution-grid"><article><span class="mono">01 / REPERTÓRIO</span><h3>Olhar para o mundo.</h3><p>Viagens e feiras internacionais ampliam o contato com novas tecnologias, materiais e possibilidades para o LED.</p></article><article><span class="mono">02 / APRENDIZADO</span><h3>Aprender para criar.</h3><p>Pesquisa e troca de conhecimento alimentam o desenvolvimento e a evolução contínua das nossas soluções.</p></article><article><span class="mono">03 / FABRICAÇÃO BRASILEIRA</span><h3>Trazer para o seu projeto.</h3><p>Desenvolvimento e fabricação própria no Rio de Janeiro, com instalação e suporte para atender todo o território nacional.</p></article></div></section>
   </main>
   <footer class="footer"><div class="footer-top"><a class="brand" href="#inicio" aria-label="Almo Rael — início">${ta}</a><span>Tecnologia com propósito.<br/>Design com presença.</span><div class="footer-social"><a href="https://www.instagram.com/almorael/" target="_blank" rel="noopener noreferrer">Instagram ${Xt}</a><a href="https://www.youtube.com/@almoraeltecnologiaedesign" target="_blank" rel="noopener noreferrer">YouTube ${Xt}</a></div></div><div class="footer-bottom mono"><span>© ${new Date().getFullYear()} ALMO RAEL TECNOLOGIA & DESIGN</span><span>VENDA DE SOLUÇÕES PERSONALIZADAS · NÃO REALIZAMOS LOCAÇÃO</span><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
   <a class="floating-contact" href="${ys}" target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp da Almo Rael"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8c-1.4 0-2.7-.35-3.8-1L4 20l1.4-4.2a8 8 0 1 1 14.6-4.3Z" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 8c1 4 3 6 7 7" stroke="currentColor" stroke-width="1.5"/></svg><span>Vamos conversar</span>${Xt}</a>
