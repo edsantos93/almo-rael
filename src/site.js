@@ -8180,7 +8180,7 @@ document.querySelector("#root").innerHTML = `
           <div class="card__body">
             <span class="card__num">02</span>
             <h3>Para seu negócio</h3>
-            <div class="pill-group"><span class="pill">Fachadas</span><span class="pill">Vitrines</span><span class="pill">Totens</span><span class="pill">Telas em estabelecimentos</span><span class="pill">Comunicação visual</span></div>
+            <div class="pill-group"><span class="pill">Fachadas</span><span class="pill">Vitrines</span><span class="pill">Totem Robust</span><span class="pill">Totem Slim</span><span class="pill">Tela com poste</span><span class="pill">Telas em estabelecimentos</span><span class="pill">Comunicação visual</span></div>
             <p>Aplicações que transformam pontos de contato em pontos de atenção.</p>
           </div>
         </article>
@@ -8189,7 +8189,7 @@ document.querySelector("#root").innerHTML = `
           <div class="card__body">
             <span class="card__num">03</span>
             <h3>Para seu projeto</h3>
-            <div class="pill-group"><span class="pill">Formatos especiais</span><span class="pill">Telas curvas · chanfradas</span><span class="pill">Globos · LED transparente</span></div>
+            <div class="pill-group"><span class="pill">Formatos especiais</span><span class="pill">Telas curvas · chanfradas</span><span class="pill">Teto curvo</span><span class="pill">Globos · LED transparente</span></div>
             <p>Sua ideia não precisa caber em uma tela convencional.</p>
           </div>
         </article>
