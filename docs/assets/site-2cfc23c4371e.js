@@ -8284,24 +8284,19 @@ document.querySelector("#root").innerHTML = `
       <div class="section-meta mono"><span>03 / DIFERENCIAIS</span><span>QUALIDADE DE DENTRO PARA FORA</span></div>
       <div class="section-heading"><h2 data-reveal>O que você vê começa<br/>onde você <em>não vê.</em></h2></div>
       <div class="diff">${wu.map(([a, e, t, r]) => `<article class="diff__item">${renderPhoto({ src: a, alt: e === "01" ? "Produção de estruturas: operador executando soldagem" : e === "02" ? "Processo de soldagem da estrutura" : t, position: e === "01" ? "50% 65%" : e === "02" ? "50% 55%" : e === "05" ? "50% 25%" : "50% 50%" }, "media media--small")}<span class="diff__num">${e}</span><h3>${t}</h3><p>${r}</p></article>`).join("")}</div>
-      <div class="finish-examples"><div class="finish-examples__head"><h3>Um acabamento para cada projeto.</h3><p>Conheça aplicações reais com borda aparente, sem borda aparente e revestimento em ACM. Toque na foto para ampliar.</p></div>${renderPhotoCarousel(
+      <div class="finish-examples"><div class="finish-examples__head"><h3>Um acabamento para cada projeto.</h3><p>Borda aparente, sem borda aparente ou revestimento em ACM: o acabamento acompanha o seu projeto. Veja aplicações reais e toque na foto para ampliar.</p></div>${renderPhotoCarousel(
         "finish-track",
         "Opções de acabamento",
         [
           {
-            src: "/almo-rael/assets/images/acervo/totem-robust.jpg",
-            caption: "Detalhe da borda aparente · Totem Robust",
-            position: "50% 0%",
+            src: "/almo-rael/assets/images/residencial/home-cinema.jpg",
+            caption: "Tela integrada ao ambiente · Home cinema",
+            position: "50% 20%",
           },
           {
-            src: "/almo-rael/assets/images/acervo/totem-slim-sem-borda.jpg",
-            caption: "Detalhe sem borda aparente · Totem Slim",
-            position: "50% 35%",
-          },
-          {
-            src: "/almo-rael/assets/images/acervo/acabamento-acm.jpg",
-            caption: "Detalhe do revestimento em ACM · Widmen",
-            position: "50% 28%",
+            src: "/almo-rael/assets/images/acervo/slim-motion-piscina.jpg",
+            caption: "Borda aparente · Slim Motion IGUI Conceito",
+            position: "50% 12%",
           },
         ],
       )}</div>

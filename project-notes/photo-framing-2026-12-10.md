@@ -8,7 +8,7 @@ Revisão da curadoria após o pedido de preencher as molduras, preservando a tel
 - **Comercial:** fachada GayLussac, tela com poste e fachada Esquina da Via. As fotos verticais dos totens não são usadas aqui porque perderiam parte do produto.
 - **Projetos sob medida:** tela chanfrada e túnel imersivo. Balcão curvo retirado por incompatibilidade do enquadramento disponível.
 - **Galeria especial:** BRACCI, túnel, tela chanfrada, carro, IGUI e Museu do Amanhã. Retirados o balcão vertical e a foto isolada da base com rodinhas.
-- **Acabamentos:** recortes de detalhe identificados nas legendas — borda aparente, sem borda aparente e ACM. Essas imagens apresentam os acabamentos, sem prometer a visão inteira do totem.
+- **Acabamentos (segunda revisão):** os três detalhes verticais de Robust, Slim e Widmen foram substituídos por duas fotos mais nítidas e abertas: home cinema (`50% 20%`) e Slim Motion IGUI (`50% 12%`). As telas e seus perímetros ficam inteiros na moldura 16:10. A legenda do home cinema descreve a integração ao ambiente, sem atribuir um acabamento não comprovado. O texto apresenta as três opções de acabamento oferecidas sem afirmar que todas estão fotografadas no carrossel.
 - **Portfólio:** enquadramentos individuais para Mastercasa, home cinema e DW!. CasaCor usa outro frame do mesmo vídeo (0,86 s) para mostrar a tela inteira no card.
 - **Evolução:** foto ISLE preenche a moldura 4:3 com foco na instalação LED.
 
@@ -16,6 +16,8 @@ Revisão da curadoria após o pedido de preencher as molduras, preservando a tel
 
 Para voltar a mostrar **Totem Robust e Slim inteiros, balcão curvo e base com rodinhas**, precisamos de fotos mais abertas ou horizontais que caibam nas molduras existentes. Os arquivos atuais permanecem preservados no acervo, mas não são forçados nos cards gerais. Permanecem também as pendências de mídia e integração de e-mail listadas no relatório anterior.
 
+**Fotos de acabamento:** faltam registros abertos de sem borda aparente e ACM, com a categoria comprovada e enquadramento compatível com 16:10. Os registros adicionais de posto, farmácia e Natuzzi também foram avaliados; não substituem essas categorias com segurança e bom enquadramento.
+
 ## Verificação
 
-Revisão visual dos cards em desktop e celular de 390 px, navegação dos carrosséis comercial e de acabamentos, imagem completa da CasaCor e primeira foto residencial. Os 28 elementos de foto usam preenchimento proporcional, sem imagens quebradas ou overflow horizontal. O build continua validando os 23 arquivos originais. A branch e a tag do backup anterior ao acervo permanecem no commit `64b2eb03b22e90ed5655d2d937f31462664b33e1`.
+Revisão visual dos cards em desktop e celular de 390 px, navegação dos carrosséis comercial e de acabamentos, imagem completa da CasaCor e primeira foto residencial. Os elementos de foto usam preenchimento proporcional, sem imagens quebradas ou overflow horizontal. As duas fotos da segunda revisão de acabamentos também foram verificadas no recorte 16:10. O build continua validando os 23 arquivos originais. A branch e a tag do backup anterior ao acervo permanecem no commit `64b2eb03b22e90ed5655d2d937f31462664b33e1`.
