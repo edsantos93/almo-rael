@@ -1,4 +1,4 @@
-"""Build the original Vercel page; adapt asset URLs only for GitHub Pages."""
+"""Build the Vercel base with requested edits and GitHub Pages asset paths."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -33,8 +33,7 @@ for old in out.iterdir():
         old.unlink()
 shutil.copytree(ROOT / 'original/assets', out / 'assets')
 
-# Root asset URLs include the repository path on GitHub Pages. Everything
-# else, including the CSS and 3D chunk, is preserved without transformations.
+# Rebase asset paths while leaving the original archive untouched.
 for source, target in [
     ('index.html', 'index.html'),
     ('site.js', 'assets/index-7sufMsN2.js'),
@@ -42,7 +41,16 @@ for source, target in [
     data = (ROOT / 'src' / source).read_bytes()
     data = data.replace(b'/assets/', base.encode('utf-8') + b'assets/')
     (out / target).write_bytes(data)
-shutil.copyfile(ROOT / 'src/site.css', out / 'assets/index-BaZq3PEY.css')
+styles = (ROOT / 'src/site.css').read_bytes()
+styles += b'\n' + (ROOT / 'src/adjustments.css').read_bytes()
+(out / 'assets/index-BaZq3PEY.css').write_bytes(styles)
+# Refresh browser caches when an approved JS/CSS edit is published.
+html = (out / 'index.html').read_bytes()
+for filename in ('assets/index-7sufMsN2.js', 'assets/index-BaZq3PEY.css'):
+    digest = hashlib.sha256((out / filename).read_bytes()).hexdigest()[:12]
+    url = (base + filename).encode('utf-8')
+    html = html.replace(url, url + b'?v=' + digest.encode('ascii'))
+(out / 'index.html').write_bytes(html)
 (out / '.nojekyll').touch()
-print(f'Built {out.name}: original Vercel page, base {base}; '
+print(f'Built {out.name}: Vercel base with requested edits, base {base}; '
       f'verified {len(manifest["files"])} original hashes.')
