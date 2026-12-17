@@ -2,4 +2,5 @@
 original/** -text
 docs/assets/** -text
 *.py text eol=lf
-src/** text eol=lf
+src/** -text
+docs/index.html -text
