@@ -213,11 +213,8 @@ document.querySelector("#root").innerHTML = `
           <div class="card__body">
             <span class="card__num">01</span>
             <h3>Para sua casa</h3>
-            <div class="card__list">
-              <div class="card__item"><strong>Indoor</strong><p>Salas, home cinemas e espaços sociais com integração ao design do ambiente.</p></div>
-              <div class="card__item"><strong>Outdoor</strong><p>Piscinas, varandas e áreas gourmet. Alto brilho e estruturas em alumínio para ambientes externos.</p></div>
-              <div class="card__item"><strong>Soluções exclusivas</strong><p>Slim Motion, sistema Lift e tela de enrolar automática: tecnologia que aparece quando você precisa.</p></div>
-            </div>
+            <div class="pill-group"><span class="pill">Indoor</span><span class="pill">Outdoor</span><span class="pill">Soluções exclusivas</span></div>
+            <p>Telas sob medida para cada ambiente.</p>
           </div>
         </article>
         <article class="card">

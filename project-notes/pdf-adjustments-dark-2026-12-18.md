@@ -34,6 +34,10 @@ Uma nova leitura pública do Drive examinou 32 pastas e 609 arquivos. Foi encont
 
 O arquivo com nome “ABF almoço final de ano Rubaiyat Hotel” não prova participação na Expo Franchising ABF de 2024, 2025 ou 2026. Arquivos de suporte fixado no teto também não comprovam teto curvo. Esses nomes não foram usados como substitutos das pendências.
 
+## Atualização posterior — card residencial
+
+A pedido expresso do usuário, “Para sua casa” passou a seguir o mesmo formato dos cards comercial e de projetos: tags `Indoor`, `Outdoor` e `Soluções exclusivas`, seguidas pela frase “Telas sob medida para cada ambiente.”. Essa orientação substitui a apresentação detalhada dos textos residenciais preservada na primeira aplicação do PDF. Fotos, carrossel e demais cards permanecem iguais.
+
 ## Backup e validação
 
 - Backup anterior à reaplicação: branch remota `backup/escura-antes-ajustes-pdf-2026-12-18`, commit `430521c9af6d933a18a2920d02502510943ee5c2`. Backups da versão clara e pré-acervo mantidos.
