@@ -19,6 +19,10 @@ source_map = {
 }
 rebased = {'index.html', 'assets/index-7sufMsN2.js'}
 expected_paths = {item['path'] for item in manifest['files']} | {'.nojekyll'}
+public_files = {p.relative_to(ROOT / 'public').as_posix(): p
+                for p in (ROOT / 'public').rglob('*') if p.is_file()}
+expected_paths.update(public_files)
+expected_paths.add('assets/interactions.js')
 actual_paths = {p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
 if actual_paths != expected_paths:
     raise SystemExit(f'Unexpected build file set: missing={expected_paths - actual_paths}, '
@@ -36,6 +40,7 @@ for item in manifest['files']:
         expected = source
         if item['path'] == 'assets/index-BaZq3PEY.css':
             expected += b'\n' + (ROOT / 'src/adjustments.css').read_bytes()
+            expected += b'\n' + (ROOT / 'src/client-adjustments.css').read_bytes()
     published = (out / item['path']).read_bytes()
     if item['path'] == 'index.html':
         for filename in ('assets/index-7sufMsN2.js', 'assets/index-BaZq3PEY.css'):
@@ -47,13 +52,29 @@ for item in manifest['files']:
             published = published.replace(versioned, url)
     if item['path'] in rebased and base != '/':
         published = published.replace(base.encode('utf-8') + b'assets/', b'/assets/')
+    if item['path'] == 'assets/index-7sufMsN2.js':
+        digest = hashlib.sha256((ROOT / 'src/interactions.js').read_bytes()).hexdigest()[:12]
+        versioned = b'"./interactions.js?v=' + digest.encode('ascii') + b'"'
+        if versioned not in published:
+            raise SystemExit('Incorrect interactions module version.')
+        published = published.replace(versioned, b'"./interactions.js"')
     if published != expected:
         raise SystemExit(f'Build differs from reviewed source: {item["path"]}')
+for relative, path in public_files.items():
+    if (out / relative).read_bytes() != path.read_bytes():
+        raise SystemExit(f'Published media differs from source: {relative}')
+if (out / 'assets/interactions.js').read_bytes() != (ROOT / 'src/interactions.js').read_bytes():
+    raise SystemExit('Interactions module differs from source.')
+media = json.loads((ROOT / 'project-notes/media-restored-2026-12-18.json').read_text(encoding='utf-8'))
+for item in media:
+    if hashlib.sha256((ROOT / 'public' / item['path']).read_bytes()).hexdigest() != item['sha256']:
+        raise SystemExit(f'Restored backup media changed: {item["path"]}')
 fonts_root = ROOT / 'original/external/google-fonts'
 fonts = json.loads((fonts_root / 'manifest.json').read_text(encoding='utf-8'))
 for item in fonts['resources']:
     if hashlib.sha256((fonts_root / item['path']).read_bytes()).hexdigest() != item['sha256']:
         raise SystemExit(f'Font mirror changed: {item["path"]}')
-print(f'Copy verification passed: {len(manifest["files"])} production files '
+print(f'Copy verification passed: {len(manifest["files"])} archived production files, '
+      f'{len(public_files)} curated images '
       f'and {len(fonts["resources"])} archived font resources/licenses; '
       'original archive intact; build matches current source and asset versions.')

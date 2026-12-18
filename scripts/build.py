@@ -32,6 +32,10 @@ for old in out.iterdir():
     else:
         old.unlink()
 shutil.copytree(ROOT / 'original/assets', out / 'assets')
+shutil.copytree(ROOT / 'public/assets', out / 'assets', dirs_exist_ok=True)
+interactions = (ROOT / 'src/interactions.js').read_bytes()
+(out / 'assets/interactions.js').write_bytes(interactions)
+interactions_version = hashlib.sha256(interactions).hexdigest()[:12].encode('ascii')
 
 # Rebase asset paths while leaving the original archive untouched.
 for source, target in [
@@ -39,10 +43,14 @@ for source, target in [
     ('site.js', 'assets/index-7sufMsN2.js'),
 ]:
     data = (ROOT / 'src' / source).read_bytes()
+    if source == 'site.js':
+        data = data.replace(b'"./interactions.js"',
+                            b'"./interactions.js?v=' + interactions_version + b'"')
     data = data.replace(b'/assets/', base.encode('utf-8') + b'assets/')
     (out / target).write_bytes(data)
 styles = (ROOT / 'src/site.css').read_bytes()
 styles += b'\n' + (ROOT / 'src/adjustments.css').read_bytes()
+styles += b'\n' + (ROOT / 'src/client-adjustments.css').read_bytes()
 (out / 'assets/index-BaZq3PEY.css').write_bytes(styles)
 # Refresh browser caches when an approved JS/CSS edit is published.
 html = (out / 'index.html').read_bytes()

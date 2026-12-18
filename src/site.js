@@ -1,3 +1,10 @@
+import {
+  setupQuoteForm,
+  setupSolutionCarousels,
+  renderPhoto,
+  renderPhotoCarousel,
+} from "./interactions.js";
+
 (function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))r(i);new MutationObserver(i=>{for(const n of i)if(n.type==="childList")for(const s of n.addedNodes)s.tagName==="LINK"&&s.rel==="modulepreload"&&r(s)}).observe(document,{childList:!0,subtree:!0});function t(i){const n={};return i.integrity&&(n.integrity=i.integrity),i.referrerPolicy&&(n.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?n.credentials="include":i.crossOrigin==="anonymous"?n.credentials="omit":n.credentials="same-origin",n}function r(i){if(i.ep)return;i.ep=!0;const n=t(i);fetch(i.href,n)}})();const Ll="modulepreload",Il=function(a){return"/"+a},go={},zl=function(e,t,r){let i=Promise.resolve();if(t&&t.length>0){let s=function(c){return Promise.all(c.map(u=>Promise.resolve(u).then(h=>({status:"fulfilled",value:h}),h=>({status:"rejected",reason:h}))))};document.getElementsByTagName("link");const o=document.querySelector("meta[property=csp-nonce]"),l=(o==null?void 0:o.nonce)||(o==null?void 0:o.getAttribute("nonce"));i=s(t.map(c=>{if(c=Il(c),c in go)return;go[c]=!0;const u=c.endsWith(".css"),h=u?'[rel="stylesheet"]':"";if(document.querySelector(`link[href="${c}"]${h}`))return;const d=document.createElement("link");if(d.rel=u?"stylesheet":Ll,u||(d.as="script"),d.crossOrigin="",d.href=c,l&&d.setAttribute("nonce",l),document.head.appendChild(d),u)return new Promise((f,_)=>{d.addEventListener("load",f),d.addEventListener("error",()=>_(new Error(`Unable to preload CSS for ${c}`)))})}))}function n(s){const o=new Event("vite:preloadError",{cancelable:!0});if(o.payload=s,window.dispatchEvent(o),!o.defaultPrevented)throw s}return i.then(s=>{for(const o of s||[])o.status==="rejected"&&n(o.reason);return e().catch(n)})};function ir(a){if(a===void 0)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return a}function ia(a,e){a.prototype=Object.create(e.prototype),a.prototype.constructor=a,a.__proto__=e}/*!
  * GSAP 3.12.5
  * https://gsap.com
@@ -38,8 +45,105 @@
  * Subject to the terms at https://gsap.com/standard-license or for
  * Club GSAP members, the agreement issued with that membership.
  * @author: Jack Doyle, jack@greensock.com
-*/var st,Pl,lr,Kt,Or,El,Cl,Cn,kl=function(){return typeof window<"u"},Dl=function(){return st||kl()&&(st=window.gsap)&&st.registerPlugin&&st},Ml=function(e){return typeof e=="string"},Zo=function(e){return typeof e=="function"},cn=function(e,t){var r=t==="x"?"Width":"Height",i="scroll"+r,n="client"+r;return e===lr||e===Kt||e===Or?Math.max(Kt[i],Or[i])-(lr["inner"+r]||Kt[n]||Or[n]):e[i]-e["offset"+r]},un=function(e,t){var r="scroll"+(t==="x"?"Left":"Top");return e===lr&&(e.pageXOffset!=null?r="page"+t.toUpperCase()+"Offset":e=Kt[r]!=null?Kt:Or),function(){return e[r]}},_u=function(e,t,r,i){if(Zo(e)&&(e=e(t,r,i)),typeof e!="object")return Ml(e)&&e!=="max"&&e.charAt(1)!=="="?{x:e,y:e}:{y:e};if(e.nodeType)return{y:e,x:e};var n={},s;for(s in e)n[s]=s!=="onAutoKill"&&Zo(e[s])?e[s](t,r,i):e[s];return n},Rl=function(e,t){if(e=El(e)[0],!e||!e.getBoundingClientRect)return console.warn("scrollTo target doesn't exist. Using 0")||{x:0,y:0};var r=e.getBoundingClientRect(),i=!t||t===lr||t===Or,n=i?{top:Kt.clientTop-(lr.pageYOffset||Kt.scrollTop||Or.scrollTop||0),left:Kt.clientLeft-(lr.pageXOffset||Kt.scrollLeft||Or.scrollLeft||0)}:t.getBoundingClientRect(),s={x:r.left-n.left,y:r.top-n.top};return!i&&t&&(s.x+=un(t,"x")(),s.y+=un(t,"y")()),s},Jo=function(e,t,r,i,n){return!isNaN(e)&&typeof e!="object"?parseFloat(e)-n:Ml(e)&&e.charAt(1)==="="?parseFloat(e.substr(2))*(e.charAt(0)==="-"?-1:1)+i-n:e==="max"?cn(t,r)-n:Math.min(cn(t,r),Rl(e,t)[r]-n)},ea=function(){st=Dl(),kl()&&st&&typeof document<"u"&&document.body&&(lr=window,Or=document.body,Kt=document.documentElement,El=st.utils.toArray,st.config({autoKillThreshold:7}),Cl=st.config(),Pl=1)},dn={version:"3.12.5",name:"scrollTo",rawVars:1,register:function(e){st=e,ea()},init:function(e,t,r,i,n){Pl||ea();var s=this,o=st.getProperty(e,"scrollSnapType");s.isWin=e===lr,s.target=e,s.tween=r,t=_u(t,i,e,n),s.vars=t,s.autoKill=!!t.autoKill,s.getX=un(e,"x"),s.getY=un(e,"y"),s.x=s.xPrev=s.getX(),s.y=s.yPrev=s.getY(),Cn||(Cn=st.core.globals().ScrollTrigger),st.getProperty(e,"scrollBehavior")==="smooth"&&st.set(e,{scrollBehavior:"auto"}),o&&o!=="none"&&(s.snap=1,s.snapInline=e.style.scrollSnapType,e.style.scrollSnapType="none"),t.x!=null?(s.add(s,"x",s.x,Jo(t.x,e,"x",s.x,t.offsetX||0),i,n),s._props.push("scrollTo_x")):s.skipX=1,t.y!=null?(s.add(s,"y",s.y,Jo(t.y,e,"y",s.y,t.offsetY||0),i,n),s._props.push("scrollTo_y")):s.skipY=1},render:function(e,t){for(var r=t._pt,i=t.target,n=t.tween,s=t.autoKill,o=t.xPrev,l=t.yPrev,c=t.isWin,u=t.snap,h=t.snapInline,d,f,_,p,g;r;)r.r(e,r.d),r=r._next;d=c||!t.skipX?t.getX():o,f=c||!t.skipY?t.getY():l,_=f-l,p=d-o,g=Cl.autoKillThreshold,t.x<0&&(t.x=0),t.y<0&&(t.y=0),s&&(!t.skipX&&(p>g||p<-g)&&d<cn(i,"x")&&(t.skipX=1),!t.skipY&&(_>g||_<-g)&&f<cn(i,"y")&&(t.skipY=1),t.skipX&&t.skipY&&(n.kill(),t.vars.onAutoKill&&t.vars.onAutoKill.apply(n,t.vars.onAutoKillParams||[]))),c?lr.scrollTo(t.skipX?d:t.x,t.skipY?f:t.y):(t.skipY||(i.scrollTop=t.y),t.skipX||(i.scrollLeft=t.x)),u&&(e===1||e===0)&&(f=i.scrollTop,d=i.scrollLeft,h?i.style.scrollSnapType=h:i.style.removeProperty("scroll-snap-type"),i.scrollTop=f+1,i.scrollLeft=d+1,i.scrollTop=f,i.scrollLeft=d),t.xPrev=t.x,t.yPrev=t.y,Cn&&Cn.update()},kill:function(e){var t=e==="scrollTo",r=this._props.indexOf(e);return(t||e==="scrollTo_x")&&(this.skipX=1),(t||e==="scrollTo_y")&&(this.skipY=1),r>-1&&this._props.splice(r,1),!this._props.length}};dn.max=cn;dn.getOffset=Rl;dn.buildGetter=un;Dl()&&st.registerPlugin(dn);const mu="5521999473143",gu=new Set([11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99]);function vu(a){let e=String(a||"").replace(/\D/g,"");if((e.length===11||e.length===12||e.length===13)&&e.startsWith("0")&&(e=e.slice(1)),/^(\d)\1+$/.test(e)||e.length!==10&&e.length!==11||!gu.has(Number(e.slice(0,2))))return!1;const t=e.slice(2);return e.length===11?t.startsWith("9"):/^[2-5]/.test(t)}function yu(a){const e=r=>String(a.get(r)||"").trim(),t=[e("height")?`Altura: ${e("height")} m`:"Altura: a definir",e("width")?`largura: ${e("width")} m`:"largura: a definir"].join(" × ");return["Olá, Almo Rael! Quero um orçamento personalizado.","",`Nome: ${e("name")}`,`E-mail: ${e("email")}`,`Telefone: ${e("phone")}`,`Perfil: ${e("profile")}`,`Ambiente: ${e("environment")}`,`Medidas estimadas: ${t}`,`Bairro / cidade: ${e("location")}`,`Solução: ${e("solution")}`,`Sobre o projeto: ${e("message")||"Gostaria de orientação da equipe."}`].join(`
-`)}function bu(a){return`https://wa.me/${mu}?text=${encodeURIComponent(yu(a))}`}ge.registerPlugin(Y,dn);function xu(){var g;const a=window.matchMedia("(prefers-reduced-motion: reduce)"),e=[],t=ge.matchMedia(),r=[];let i=!1;const n=[...document.querySelectorAll(".faq-answer")],s=[...document.querySelectorAll(".magnetic")],o=document.querySelector(".header"),l=document.querySelector(".nav"),c=document.querySelector(".menu-button");function u(v,b,x,y){v.addEventListener(b,x,y),e.push(()=>v.removeEventListener(b,x,y))}const h=()=>{c.setAttribute("aria-expanded","false"),c.setAttribute("aria-label","Abrir menu"),l.classList.remove("open")};u(c,"click",()=>{const v=c.getAttribute("aria-expanded")!=="true";c.setAttribute("aria-expanded",String(v)),c.setAttribute("aria-label",v?"Fechar menu":"Abrir menu"),l.classList.toggle("open",v)}),u(document,"keydown",v=>{v.key==="Escape"&&l.classList.contains("open")&&(h(),c.focus())}),document.querySelectorAll('a[href^="#"]').forEach(v=>{u(v,"click",b=>{const x=document.querySelector(v.getAttribute("href"));if(!x)return;b.preventDefault(),h();const y=v.getAttribute("href"),w=()=>{x.hasAttribute("tabindex")||x.setAttribute("tabindex","-1"),x.focus({preventScroll:!0}),history.replaceState(null,"",y)};a.matches?(window.scrollTo({top:x.getBoundingClientRect().top+window.scrollY-82}),w()):ge.to(window,{duration:.95,scrollTo:{y:x,offsetY:82,autoKill:!0},ease:"power3.inOut",onComplete:w})})}),u(window,"scroll",()=>o.classList.toggle("scrolled",window.scrollY>24),{passive:!0}),o.classList.toggle("scrolled",window.scrollY>24);const d=[...document.querySelectorAll(".faq-item")];function f(v,b){const x=v.querySelector(".faq-answer");ge.killTweensOf(x),b?(v.open=!0,a.matches||ge.fromTo(x,{height:0,opacity:.3},{height:x.scrollHeight,opacity:1,duration:.35,clearProps:"height,opacity",ease:"power2.out",onComplete:()=>Y.refresh()})):a.matches?v.open=!1:ge.to(x,{height:0,opacity:0,duration:.25,onComplete:()=>{v.open=!1,ge.set(x,{clearProps:"height,opacity"}),Y.refresh()}})}d.forEach(v=>u(v.querySelector("summary"),"click",b=>{b.preventDefault();const x=!v.open;x&&d.filter(y=>y!==v&&y.open).forEach(y=>f(y,!1)),f(v,x)}));const _=document.querySelector("#form-orcamento");if(_){let v=function(M){const L=_.elements[M];if(!L)return!0;const F=(L.value||"").trim();return F?M==="email"?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F):M==="phone"?vu(F):!0:!1},b=function(M){C=M,w.forEach(L=>L.classList.toggle("is-active",Number(L.dataset.panel)===M)),A.forEach(L=>{L.classList.toggle("is-active",Number(L.dataset.step)<=M),L.classList.toggle("is-current",Number(L.dataset.step)===M)}),S.style.width=(M-1)/(N-1)*100+"%",O.hidden=M===1,E.hidden=M===N,P.hidden=M!==N},x=function(M){const L=U[M]||[];for(const F of L)if(!v(F))return _.elements[F].focus(),!1;return!0};const y=_.querySelector("#form-error"),w=[..._.querySelectorAll(".form__panel")],A=[..._.querySelectorAll(".form__step")],S=_.querySelector(".form__bar-fill"),E=_.querySelector(".form__next"),O=_.querySelector(".form__back"),P=_.querySelector(".form__submit"),N=w.length;let C=1;const U={1:["name","email","phone"],2:["environment","location"],3:[]};u(E,"click",()=>{x(C)?(y.hidden=!0,b(C+1)):y.hidden=!1}),u(O,"click",()=>{y.hidden=!0,b(C-1)}),u(_,"input",()=>{y.hidden=!0}),u(_,"submit",M=>{M.preventDefault();const L=["name","email","phone","environment","location"],F={name:1,email:1,phone:1,environment:2,location:2},I=L.find(m=>!v(m));if(I){b(F[I]),y.hidden=!1;return}y.hidden=!0;const G=bu(new FormData(_)),J=window.open(G,"_blank");J?J.opener=null:window.location.assign(G)})}return t.add({motion:"(prefers-reduced-motion: no-preference)",desktop:"(min-width: 801px)",pointer:"(pointer: fine)"},v=>{const{motion:b,pointer:x}=v.conditions;if(ge.to(".page-progress",{scaleX:1,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:.2}}),!b)return;ge.timeline({defaults:{ease:"power3.out"}}).from(".hero-overline",{opacity:0,y:15,duration:.7}).from(".line-mask > span",{yPercent:110,duration:1.1,stagger:.13},.1).from(".hero-description, .hero-actions, .hero-location",{opacity:0,y:20,duration:.8,stagger:.1},.5).from(".hero-media",{opacity:0,scale:.96,duration:1.2},.2).from(".hero-bottom",{opacity:0,duration:.8},.9),ge.utils.toArray("[data-reveal]").forEach(A=>{ge.from(A,{y:28,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:A,start:"top 92%",once:!0}})}),ge.from(".process-track-line",{scaleX:0,ease:"none",scrollTrigger:{trigger:".process-track",start:"top 82%",end:"bottom 50%",scrub:.6}}),ge.to(".ambient-light",{yPercent:25,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});const w=[];return x&&document.querySelectorAll(".magnetic").forEach(A=>{const S=O=>{const P=A.getBoundingClientRect();ge.to(A,{x:(O.clientX-P.left-P.width/2)*.1,y:(O.clientY-P.top-P.height/2)*.14,duration:.3,ease:"power2.out"})},E=()=>ge.to(A,{x:0,y:0,duration:.6,ease:"elastic.out(1,.5)"});A.addEventListener("pointermove",S),A.addEventListener("pointerleave",E),w.push(()=>{A.removeEventListener("pointermove",S),A.removeEventListener("pointerleave",E),ge.killTweensOf(A),ge.set(A,{clearProps:"transform"})})}),()=>w.forEach(A=>A())}),zl(async()=>{const{mountLedScene:v}=await import("./led-scene-B-cxDlzE.js");return{mountLedScene:v}},[]).then(({mountLedScene:v})=>{if(i)return;const x=v(document.querySelector("#engineering-scene"),{reducedMotion:a.matches,variant:"engineering"});r.push(x),t.add({motion:"(prefers-reduced-motion: no-preference)",desktop:"(min-width: 801px)"},()=>{x.setExplode(0),document.querySelectorAll(".engineering-step").forEach(A=>A.classList.add("active")),document.querySelectorAll(".technical-scale [data-layer]").forEach(A=>A.classList.add("active"))}),Y.refresh()}).catch(v=>{console.warn("Experiência 3D indisponível; conteúdo e orçamento permanecem disponíveis.",v),document.querySelectorAll(".scene-host").forEach(x=>{x.dataset.webgl="unavailable"});const b=document.querySelector(".scene-control");b&&(b.hidden=!0)}),(g=document.fonts)==null||g.ready.then(()=>{i||Y.refresh()}),()=>{i=!0,t.revert(),ge.killTweensOf(window),n.forEach(v=>ge.killTweensOf(v)),s.forEach(v=>ge.killTweensOf(v)),e.forEach(v=>v()),r.forEach(v=>v.destroy())}}const kn='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>',Xt='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5"/></svg>',ta='<img class="brand-logo" src="/assets/logo-letra.png" alt="Almo Rael" />',ys="https://wa.me/5521999473143?text="+encodeURIComponent("Olá, Almo Rael! Quero conversar sobre um projeto de tela de LED sob medida."),ra=["Home cinema","Piscinas & lazer","Fachadas","Totens","Projetos especiais","Telas chanfradas","Fabricação própria","Instalação"],Tu=[["/assets/images/projetos-especiais/museu-tunel.jpg","Túnel imersivo"],["/assets/images/residencial/outdoor-mastercasa.jpg","Outdoor externo"],["/assets/images/comercial/totem.jpg","Totem digital"],["/assets/images/residencial/home-cinema.jpg","Home cinema"],["/assets/images/projetos-especiais/chanfrada.jpg","Chanfrada"],["/assets/images/projetos-especiais/carro.jpg","LED no carro"]],wu=[["/assets/images/diferenciais/componentes.jpg","01","Fabricação própria","Desenvolvimento e montagem dos painéis sob controle da Almo Rael, com estruturas em alumínio."],["/assets/images/diferenciais/solda.jpg","02","Estrutura de fabricação","Leveza, resistência e acabamento pensados para o seu ambiente."],["/assets/images/diferenciais/instalacao.jpg","03","Instalação","Instalação, configuração de imagem e orientação de uso, com acompanhamento técnico."],["/assets/images/diferenciais/config.jpg","04","Personalização","Medidas, formato, resolução e acabamento definidos com a equipe, sob medida."],["/assets/images/diferenciais/fabrica.jpg","05","Projetos diferenciados","Módulos selecionados para brilho, qualidade de imagem e condições de uso — inclusive em um país tropical."]],Su=[{img:"/assets/images/comercial/natuzzi.jpg",top:!0,brand:"NATUZZI EDITIONS",title:"Casa Shopping",type:"TELA PRO INDOOR PERSONALIZADA",copy:"Display interno sob medida para valorizar o ambiente de loja e destacar a coleção da marca."},{img:"/assets/images/projetos-especiais/museu-telas6.jpg",top:!1,brand:"MUSEU DO AMANHÃ",title:"Expo Celular50",type:"TELAS P4.0 PRO · TÚNEL, QUADROS E LUMINÁRIAS",copy:"Projeto especial com telas personalizadas — túnel imersivo, quadros e luminárias de LED — para a exposição."}],Au=[["A tela pode ter a medida do meu espaço?","Sim. A Almo Rael desenvolve telas personalizadas. Medidas, formato, resolução, acabamento e fixação são definidos com a equipe conforme o ambiente e a viabilidade técnica do projeto."],["A instalação e a configuração estão inclusas?","A solução completa contempla fabricação, instalação especializada, configuração e orientação de uso. As condições de infraestrutura e responsabilidades de preparação do local são detalhadas na proposta."],["Como funcionam a garantia e o suporte?","Há assistência técnica presencial durante o período de garantia e acompanhamento pós-venda. O prazo e a cobertura são especificados na proposta e na contratação, de acordo com o equipamento."],["Qual é o investimento e o prazo?","Cada projeto tem uma proposta personalizada. Ambiente, medidas, características técnicas, acabamento e instalação influenciam o investimento e o prazo. Consulte a equipe sobre as condições de pagamento disponíveis."],["Vocês fazem locação de telas?","Não. A Almo Rael trabalha com a venda de telas de LED e soluções personalizadas, com desenvolvimento, fabricação e instalação."]];document.querySelector("#root").innerHTML=`
+*/var st,Pl,lr,Kt,Or,El,Cl,Cn,kl=function(){return typeof window<"u"},Dl=function(){return st||kl()&&(st=window.gsap)&&st.registerPlugin&&st},Ml=function(e){return typeof e=="string"},Zo=function(e){return typeof e=="function"},cn=function(e,t){var r=t==="x"?"Width":"Height",i="scroll"+r,n="client"+r;return e===lr||e===Kt||e===Or?Math.max(Kt[i],Or[i])-(lr["inner"+r]||Kt[n]||Or[n]):e[i]-e["offset"+r]},un=function(e,t){var r="scroll"+(t==="x"?"Left":"Top");return e===lr&&(e.pageXOffset!=null?r="page"+t.toUpperCase()+"Offset":e=Kt[r]!=null?Kt:Or),function(){return e[r]}},_u=function(e,t,r,i){if(Zo(e)&&(e=e(t,r,i)),typeof e!="object")return Ml(e)&&e!=="max"&&e.charAt(1)!=="="?{x:e,y:e}:{y:e};if(e.nodeType)return{y:e,x:e};var n={},s;for(s in e)n[s]=s!=="onAutoKill"&&Zo(e[s])?e[s](t,r,i):e[s];return n},Rl=function(e,t){if(e=El(e)[0],!e||!e.getBoundingClientRect)return console.warn("scrollTo target doesn't exist. Using 0")||{x:0,y:0};var r=e.getBoundingClientRect(),i=!t||t===lr||t===Or,n=i?{top:Kt.clientTop-(lr.pageYOffset||Kt.scrollTop||Or.scrollTop||0),left:Kt.clientLeft-(lr.pageXOffset||Kt.scrollLeft||Or.scrollLeft||0)}:t.getBoundingClientRect(),s={x:r.left-n.left,y:r.top-n.top};return!i&&t&&(s.x+=un(t,"x")(),s.y+=un(t,"y")()),s},Jo=function(e,t,r,i,n){return!isNaN(e)&&typeof e!="object"?parseFloat(e)-n:Ml(e)&&e.charAt(1)==="="?parseFloat(e.substr(2))*(e.charAt(0)==="-"?-1:1)+i-n:e==="max"?cn(t,r)-n:Math.min(cn(t,r),Rl(e,t)[r]-n)},ea=function(){st=Dl(),kl()&&st&&typeof document<"u"&&document.body&&(lr=window,Or=document.body,Kt=document.documentElement,El=st.utils.toArray,st.config({autoKillThreshold:7}),Cl=st.config(),Pl=1)},dn={version:"3.12.5",name:"scrollTo",rawVars:1,register:function(e){st=e,ea()},init:function(e,t,r,i,n){Pl||ea();var s=this,o=st.getProperty(e,"scrollSnapType");s.isWin=e===lr,s.target=e,s.tween=r,t=_u(t,i,e,n),s.vars=t,s.autoKill=!!t.autoKill,s.getX=un(e,"x"),s.getY=un(e,"y"),s.x=s.xPrev=s.getX(),s.y=s.yPrev=s.getY(),Cn||(Cn=st.core.globals().ScrollTrigger),st.getProperty(e,"scrollBehavior")==="smooth"&&st.set(e,{scrollBehavior:"auto"}),o&&o!=="none"&&(s.snap=1,s.snapInline=e.style.scrollSnapType,e.style.scrollSnapType="none"),t.x!=null?(s.add(s,"x",s.x,Jo(t.x,e,"x",s.x,t.offsetX||0),i,n),s._props.push("scrollTo_x")):s.skipX=1,t.y!=null?(s.add(s,"y",s.y,Jo(t.y,e,"y",s.y,t.offsetY||0),i,n),s._props.push("scrollTo_y")):s.skipY=1},render:function(e,t){for(var r=t._pt,i=t.target,n=t.tween,s=t.autoKill,o=t.xPrev,l=t.yPrev,c=t.isWin,u=t.snap,h=t.snapInline,d,f,_,p,g;r;)r.r(e,r.d),r=r._next;d=c||!t.skipX?t.getX():o,f=c||!t.skipY?t.getY():l,_=f-l,p=d-o,g=Cl.autoKillThreshold,t.x<0&&(t.x=0),t.y<0&&(t.y=0),s&&(!t.skipX&&(p>g||p<-g)&&d<cn(i,"x")&&(t.skipX=1),!t.skipY&&(_>g||_<-g)&&f<cn(i,"y")&&(t.skipY=1),t.skipX&&t.skipY&&(n.kill(),t.vars.onAutoKill&&t.vars.onAutoKill.apply(n,t.vars.onAutoKillParams||[]))),c?lr.scrollTo(t.skipX?d:t.x,t.skipY?f:t.y):(t.skipY||(i.scrollTop=t.y),t.skipX||(i.scrollLeft=t.x)),u&&(e===1||e===0)&&(f=i.scrollTop,d=i.scrollLeft,h?i.style.scrollSnapType=h:i.style.removeProperty("scroll-snap-type"),i.scrollTop=f+1,i.scrollLeft=d+1,i.scrollTop=f,i.scrollLeft=d),t.xPrev=t.x,t.yPrev=t.y,Cn&&Cn.update()},kill:function(e){var t=e==="scrollTo",r=this._props.indexOf(e);return(t||e==="scrollTo_x")&&(this.skipX=1),(t||e==="scrollTo_y")&&(this.skipY=1),r>-1&&this._props.splice(r,1),!this._props.length}};dn.max=cn;dn.getOffset=Rl;dn.buildGetter=un;Dl()&&st.registerPlugin(dn);ge.registerPlugin(Y,dn);function xu(){var g;const a=window.matchMedia("(prefers-reduced-motion: reduce)"),e=[],t=ge.matchMedia(),r=[];let i=!1;const n=[...document.querySelectorAll(".faq-answer")],s=[...document.querySelectorAll(".magnetic")],o=document.querySelector(".header"),l=document.querySelector(".nav"),c=document.querySelector(".menu-button");function u(v,b,x,y){v.addEventListener(b,x,y),e.push(()=>v.removeEventListener(b,x,y))}const h=()=>{c.setAttribute("aria-expanded","false"),c.setAttribute("aria-label","Abrir menu"),l.classList.remove("open")};u(c,"click",()=>{const v=c.getAttribute("aria-expanded")!=="true";c.setAttribute("aria-expanded",String(v)),c.setAttribute("aria-label",v?"Fechar menu":"Abrir menu"),l.classList.toggle("open",v)}),u(document,"keydown",v=>{v.key==="Escape"&&l.classList.contains("open")&&(h(),c.focus())}),document.querySelectorAll('a[href^="#"]').forEach(v=>{u(v,"click",b=>{const x=document.querySelector(v.getAttribute("href"));if(!x)return;b.preventDefault(),h();const y=v.getAttribute("href"),w=()=>{x.hasAttribute("tabindex")||x.setAttribute("tabindex","-1"),x.focus({preventScroll:!0}),history.replaceState(null,"",y)};a.matches?(window.scrollTo({top:x.getBoundingClientRect().top+window.scrollY-82}),w()):ge.to(window,{duration:.95,scrollTo:{y:x,offsetY:82,autoKill:!0},ease:"power3.inOut",onComplete:w})})}),u(window,"scroll",()=>o.classList.toggle("scrolled",window.scrollY>24),{passive:!0}),o.classList.toggle("scrolled",window.scrollY>24);const d=[...document.querySelectorAll(".faq-item")];function f(v,b){const x=v.querySelector(".faq-answer");ge.killTweensOf(x),b?(v.open=!0,a.matches||ge.fromTo(x,{height:0,opacity:.3},{height:x.scrollHeight,opacity:1,duration:.35,clearProps:"height,opacity",ease:"power2.out",onComplete:()=>Y.refresh()})):a.matches?v.open=!1:ge.to(x,{height:0,opacity:0,duration:.25,onComplete:()=>{v.open=!1,ge.set(x,{clearProps:"height,opacity"}),Y.refresh()}})}d.forEach(v=>u(v.querySelector("summary"),"click",b=>{b.preventDefault();const x=!v.open;x&&d.filter(y=>y!==v&&y.open).forEach(y=>f(y,!1)),f(v,x)}));setupQuoteForm();setupSolutionCarousels(a.matches);return t.add({motion:"(prefers-reduced-motion: no-preference)",desktop:"(min-width: 801px)",pointer:"(pointer: fine)"},v=>{const{motion:b,pointer:x}=v.conditions;if(ge.to(".page-progress",{scaleX:1,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:.2}}),!b)return;ge.timeline({defaults:{ease:"power3.out"}}).from(".hero-overline",{opacity:0,y:15,duration:.7}).from(".line-mask > span",{yPercent:110,duration:1.1,stagger:.13},.1).from(".hero-description, .hero-actions, .hero-location",{opacity:0,y:20,duration:.8,stagger:.1},.5).from(".hero-media",{opacity:0,scale:.96,duration:1.2},.2).from(".hero-bottom",{opacity:0,duration:.8},.9),ge.utils.toArray("[data-reveal]").forEach(A=>{ge.from(A,{y:28,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:A,start:"top 92%",once:!0}})}),ge.from(".process-track-line",{scaleX:0,ease:"none",scrollTrigger:{trigger:".process-track",start:"top 82%",end:"bottom 50%",scrub:.6}}),ge.to(".ambient-light",{yPercent:25,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});const w=[];return x&&document.querySelectorAll(".magnetic").forEach(A=>{const S=O=>{const P=A.getBoundingClientRect();ge.to(A,{x:(O.clientX-P.left-P.width/2)*.1,y:(O.clientY-P.top-P.height/2)*.14,duration:.3,ease:"power2.out"})},E=()=>ge.to(A,{x:0,y:0,duration:.6,ease:"elastic.out(1,.5)"});A.addEventListener("pointermove",S),A.addEventListener("pointerleave",E),w.push(()=>{A.removeEventListener("pointermove",S),A.removeEventListener("pointerleave",E),ge.killTweensOf(A),ge.set(A,{clearProps:"transform"})})}),()=>w.forEach(A=>A())}),zl(async()=>{const{mountLedScene:v}=await import("./led-scene-B-cxDlzE.js");return{mountLedScene:v}},[]).then(({mountLedScene:v})=>{if(i)return;const x=v(document.querySelector("#engineering-scene"),{reducedMotion:a.matches,variant:"engineering"});r.push(x),t.add({motion:"(prefers-reduced-motion: no-preference)",desktop:"(min-width: 801px)"},()=>{x.setExplode(0),document.querySelectorAll(".engineering-step").forEach(A=>A.classList.add("active")),document.querySelectorAll(".technical-scale [data-layer]").forEach(A=>A.classList.add("active"))}),Y.refresh()}).catch(v=>{console.warn("Experiência 3D indisponível; conteúdo e orçamento permanecem disponíveis.",v),document.querySelectorAll(".scene-host").forEach(x=>{x.dataset.webgl="unavailable"});const b=document.querySelector(".scene-control");b&&(b.hidden=!0)}),(g=document.fonts)==null||g.ready.then(()=>{i||Y.refresh()}),()=>{i=!0,t.revert(),ge.killTweensOf(window),n.forEach(v=>ge.killTweensOf(v)),s.forEach(v=>ge.killTweensOf(v)),e.forEach(v=>v()),r.forEach(v=>v.destroy())}}const kn =
+    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>',
+  Xt =
+    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.5"/></svg>',
+  ta =
+    '<img class="brand-logo" src="/assets/logo-letra.png" alt="Almo Rael" />',
+  ys =
+    "https://wa.me/5521999473143?text=" +
+    encodeURIComponent(
+      "Olá, Almo Rael! Quero conversar sobre um projeto de tela de LED sob medida.",
+    ),
+  ra = [
+    "Home cinema",
+    "Piscinas & lazer",
+    "Fachadas",
+    "Totens",
+    "Projetos especiais",
+    "Telas chanfradas",
+    "Fabricação própria",
+    "Instalação",
+  ],
+  Tu = [
+    ["/assets/images/projetos-especiais/museu-tunel.jpg", "Túnel imersivo"],
+    ["/assets/images/projetos-especiais/chanfrada.jpg", "Tela chanfrada"],
+    ["/assets/images/projetos-especiais/carro.jpg", "LED no carro"],
+  ],
+  wu = [
+    [
+      "/assets/images/acervo/producao.jpg",
+      "01",
+      "Fabricação própria",
+      "A qualidade começa na seleção dos LEDs, do fornecedor do sistema de configuração, das placas, fontes e demais componentes. Desenvolvimento e montagem sob controle da Almo Rael.",
+    ],
+    [
+      "/assets/images/illustrative/estrutura-aluminio-painel.webp",
+      "02",
+      "Estruturas em alumínio",
+      "Fabricação própria de estruturas em alumínio: leveza, resistência e acabamento definidos conforme cada projeto.",
+    ],
+    [
+      "/assets/images/diferenciais/instalacao.jpg",
+      "03",
+      "Instalação",
+      "Instalação, configuração de imagem e orientação de uso, com acompanhamento técnico.",
+    ],
+    [
+      "/assets/images/acervo/configuracao.jpg",
+      "04",
+      "Configuração",
+      "Nossa equipe configura a imagem, ajusta o sistema e orienta o uso. A sua tela é entregue pronta para funcionar no seu espaço.",
+    ],
+    [
+      "/assets/images/residencial/home-cinema.jpg",
+      "05",
+      "Personalização dos acabamentos",
+      "Borda aparente, sem borda aparente ou revestimento em ACM na cor do projeto. Acabamentos que integram a tela à arquitetura e à identidade visual do ambiente.",
+    ],
+  ],
+  Su = [
+    {
+      img: "/assets/images/comercial/natuzzi.jpg",
+      top: !0,
+      brand: "NATUZZI EDITIONS",
+      title: "Casa Shopping",
+      type: "TELA PRO INDOOR PERSONALIZADA",
+      copy: "Display interno sob medida para valorizar o ambiente de loja e destacar a coleção da marca.",
+    },
+    {
+      img: "/assets/images/projetos-especiais/museu-telas6.jpg",
+      top: !1,
+      brand: "MUSEU DO AMANHÃ",
+      title: "Expo Celular50",
+      type: "TELAS P4.0 PRO · TÚNEL, QUADROS E LUMINÁRIAS",
+      copy: "Projeto especial com telas personalizadas — túnel imersivo, quadros e luminárias de LED — para a exposição.",
+    },
+  ],
+  Au = [
+    [
+      "A tela pode ter a medida do meu espaço?",
+      "Sim. A Almo Rael desenvolve telas personalizadas. Medidas, formato, resolução, acabamento e fixação são definidos com a equipe conforme o ambiente e a viabilidade técnica do projeto.",
+    ],
+    [
+      "A instalação e a configuração estão inclusas?",
+      "A solução completa contempla fabricação, instalação especializada, configuração e orientação de uso. As condições de infraestrutura e responsabilidades de preparação do local são detalhadas na proposta.",
+    ],
+    [
+      "Como funcionam a garantia e o suporte?",
+      "Há assistência técnica presencial durante o período de garantia e acompanhamento pós-venda. O prazo e a cobertura são especificados na proposta e na contratação, de acordo com o equipamento.",
+    ],
+    [
+      "Qual é o investimento e o prazo?",
+      "Cada projeto tem uma proposta personalizada. Ambiente, medidas, características técnicas, acabamento e instalação influenciam o investimento e o prazo. Consulte a equipe sobre as condições de pagamento disponíveis.",
+    ],
+    [
+      "Vocês fazem locação de telas?",
+      "Não. A Almo Rael trabalha com a venda de telas de LED e soluções personalizadas, com desenvolvimento, fabricação e instalação.",
+    ],
+  ];
+document.querySelector("#root").innerHTML = `
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <div class="page-progress" aria-hidden="true"></div>
   <header class="header">
@@ -57,25 +161,21 @@
       <div class="hero-main">
         <div class="hero-copy">
           <h1><span class="line-mask"><span>Seu espaço.</span></span><span class="line-mask"><span>Sua ideia.</span></span><span class="line-mask"><span class="accent">Nossa tecnologia.</span></span></h1>
-          <p class="hero-description">Telas de LED personalizadas que unem tecnologia e design. <strong>Fabricação própria, instalação e suporte.</strong> Tudo com a Almo Rael.</p>
+          <p class="hero-description"><span class="hero-description__sentence">Telas de LED sob medida para <strong>casas e empresas.</strong></span> <span class="hero-description__sentence">Fabricação própria no Rio de Janeiro, instalação e suporte em todo o Brasil.</span></p>
           <div class="hero-actions"><a class="button button-red magnetic" href="#contato">Projetar minha tela ${kn}</a><a class="hero-secondary" href="${ys}" target="_blank" rel="noopener noreferrer">Falar com especialista ${Xt}</a></div>
-          <p class="hero-location mono">FABRICAMOS NO BRASIL. PENSAMOS NO SEU ESPAÇO.</p>
+          <p class="hero-location mono">FABRICAÇÃO NO RIO DE JANEIRO · ATENDIMENTO NACIONAL</p>
         </div>
         <div class="hero-media">
           <div class="video-frame">
-            <video class="video-frame__video" autoplay muted loop playsinline preload="metadata" poster="/assets/videos/hero/poster.jpg">
-              <source src="/assets/videos/hero/hero.mp4" type="video/mp4" />
-            </video>
-            <span class="video-frame__badge">FACHADA · ESQUINA DA VIA</span>
+            <img class="hero-photo" src="/assets/images/hero/residencial-piscina-ampla.webp" alt="Painel de LED junto à piscina, com jardim, varanda e área de estar ao redor" width="921" height="1228" fetchpriority="high" decoding="async" />
+            <span class="video-frame__badge">RESIDENCIAL OUTDOOR · PISCINA E LAZER</span>
           </div>
         </div>
       </div>
       <div class="hero-bottom"><span class="mono">TECNOLOGIA PARA SER VISTA.<br/>DESIGN PARA SER SENTIDO.</span><a href="#solucoes" class="scroll-invite"><span class="mono">EXPLORE AS POSSIBILIDADES</span><span class="scroll-arrow">↓</span></a><span class="mono hero-index">01 — 08</span></div>
     </section>
 
-
-
-    <div class="marquee" aria-hidden="true"><div class="marquee__track">${ra.map(a=>`<span>${a}</span><span class="marquee__dot">·</span>`).join("")}${ra.map(a=>`<span>${a}</span><span class="marquee__dot">·</span>`).join("")}</div></div>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track">${ra.map((a) => `<span>${a}</span><span class="marquee__dot">·</span>`).join("")}${ra.map((a) => `<span>${a}</span><span class="marquee__dot">·</span>`).join("")}</div></div>
 
     <section class="credentials" aria-label="Sobre a Almo Rael"><div><strong>20<span>+</span></strong><p>Anos de trajetória<br/>da empresa</p></div><div><strong>~10</strong><p>Anos de experiência<br/>no mercado de LED</p></div><div><strong>Sob medida</strong><p>A tela se adapta ao espaço.<br/>Não o contrário.</p></div><div class="credential-caption mono">DA PRIMEIRA IDEIA<br/>AO SUPORTE PÓS-VENDA ${Xt}</div></section>
 
@@ -84,7 +184,32 @@
       <div class="section-heading"><h2 data-reveal>Não é só uma tela.<br/>É uma <em>nova dimensão.</em></h2><p data-reveal>Para viver melhor, comunicar com força ou criar o que ainda não existe. Uma solução completa para cada ideia.</p></div>
       <div class="solucoes">
         <article class="card">
-          <figure class="media"><img src="/assets/images/residencial/home-cinema.jpg" alt="Home cinema residencial com tela de LED" loading="lazy" /></figure>
+          ${renderPhotoCarousel("solution-track-1", "Aplicações residenciais", [
+            {
+              src: "/assets/images/hero/residencial-piscina.png",
+              caption: "Piscina e área de lazer",
+              position: "50% 32%",
+            },
+            {
+              src: "/assets/images/residencial/home-cinema.jpg",
+              caption: "Home cinema",
+            },
+            {
+              src: "/assets/images/residencial/outdoor-mastercasa.jpg",
+              caption: "Outdoor residencial · Mastercasa",
+              position: "50% 40%",
+            },
+            {
+              src: "/assets/images/acervo/slim-motion-piscina.jpg",
+              caption: "Slim Motion · IGUI Conceito",
+              position: "50% 12%",
+            },
+            {
+              src: "/assets/images/acervo/sistema-lift-outdoor.jpeg",
+              caption: "Sistema Lift · residencial outdoor",
+              position: "50% 50%",
+            },
+          ])}
           <div class="card__body">
             <span class="card__num">01</span>
             <h3>Para sua casa</h3>
@@ -96,20 +221,44 @@
           </div>
         </article>
         <article class="card">
-          <figure class="media"><img src="/assets/images/comercial/natuzzi-vitrine.jpg" alt="Tela personalizada na loja Natuzzi Editions" loading="lazy" /></figure>
+          ${renderPhotoCarousel("solution-track-2", "Aplicações comerciais", [
+            {
+              src: "/assets/images/acervo/poste.png",
+              caption: "Tela outdoor com poste",
+              position: "50% 15%",
+            },
+            {
+              src: "/assets/images/acervo/fachada.jpg",
+              caption: "Fachada comercial · GayLussac",
+              position: "50% 62%",
+            },
+            {
+              src: "/assets/videos/hero/poster.jpg",
+              caption: "Fachada comercial · Esquina da Via",
+            },
+          ])}
           <div class="card__body">
             <span class="card__num">02</span>
             <h3>Para seu negócio</h3>
-            <div class="pill-group"><span class="pill">Fachadas</span><span class="pill">Vitrines</span><span class="pill">Totens</span><span class="pill">Telas em estabelecimentos</span><span class="pill">Comunicação visual</span></div>
+            <div class="pill-group"><span class="pill">Fachadas</span><span class="pill">Vitrines</span><span class="pill">Totem Robust</span><span class="pill">Totem Slim</span><span class="pill">Tela com poste</span><span class="pill">Telas em estabelecimentos</span><span class="pill">Comunicação visual</span></div>
             <p>Aplicações que transformam pontos de contato em pontos de atenção.</p>
           </div>
         </article>
         <article class="card">
-          <figure class="media"><img src="/assets/images/projetos-especiais/museu-telas.jpg" alt="Telas de LED personalizadas" loading="lazy" /></figure>
+          ${renderPhotoCarousel("solution-track-3", "Projetos sob medida", [
+            {
+              src: "/assets/images/projetos-especiais/chanfrada.jpg",
+              caption: "Tela chanfrada",
+            },
+            {
+              src: "/assets/images/projetos-especiais/museu-tunel.jpg",
+              caption: "Túnel imersivo",
+            },
+          ])}
           <div class="card__body">
             <span class="card__num">03</span>
             <h3>Para seu projeto</h3>
-            <div class="pill-group"><span class="pill">Formatos especiais</span><span class="pill">Telas curvas · chanfradas</span><span class="pill">Globos · LED transparente</span></div>
+            <div class="pill-group"><span class="pill">Formatos especiais</span><span class="pill">Telas curvas · chanfradas</span><span class="pill">Teto curvo</span><span class="pill">Globos · LED transparente</span></div>
             <p>Sua ideia não precisa caber em uma tela convencional.</p>
           </div>
         </article>
@@ -119,14 +268,65 @@
 
     <section class="projetos section" id="projetos">
       <div class="section-meta mono"><span>02 / PROJETOS ESPECIAIS</span><span>TECNOLOGIA FORA DO PADRÃO</span></div>
-      <div class="section-heading"><h2 data-reveal>Tecnologia aplicada a<br/>ideias <em>fora do padrão.</em></h2><p data-reveal>Projetos reais da Almo Rael — do residencial aos formatos personalizados.</p></div>
-      <div class="gallery">${Tu.map(([a,e])=>`<figure class="tile"><img src="${a}" alt="${e}" loading="lazy" /><figcaption>${e}</figcaption></figure>`).join("")}</div>
+      <div class="section-heading"><h2 data-reveal>Tecnologia aplicada a<br/>ideias <em>fora do padrão.</em></h2><p data-reveal>Desenvolvimento e fabricação brasileira para ideias que vão além dos formatos convencionais.</p></div>
+      <div class="gallery">${[
+        {
+          src: "/assets/images/acervo/sistema-lift-outdoor.jpeg",
+          caption: "Sistema Lift · residencial outdoor",
+          position: "50% 50%",
+        },
+        {
+          src: "/assets/images/acervo/slim-motion-bracci.png",
+          caption: "Slim Motion · BRACCI Casa Shopping",
+          position: "50% 52%",
+        },
+        {
+          src: "/assets/images/projetos-especiais/museu-tunel.jpg",
+          caption: "Túnel imersivo",
+        },
+        {
+          src: "/assets/images/projetos-especiais/chanfrada.jpg",
+          caption: "Tela chanfrada",
+        },
+        {
+          src: "/assets/images/projetos-especiais/carro.jpg",
+          caption: "LED no carro",
+        },
+        {
+          src: "/assets/images/acervo/slim-motion-piscina.jpg",
+          caption: "Slim Motion · IGUI Conceito",
+          position: "50% 12%",
+        },
+        {
+          src: "/assets/images/projetos-especiais/museu-telas6.jpg",
+          caption: "Experiência imersiva · Museu do Amanhã",
+        },
+      ]
+        .map((photo) => renderPhoto(photo, "tile"))
+        .join("")}</div>
+      <div class="special-applications"><p class="mono">SOB MEDIDA, TAMBÉM NO MOVIMENTO E NO FORMATO</p><div class="pill-group"><span class="pill">Sistema Lift</span><span class="pill">Slim Motion</span><span class="pill">Guarda-corpo de LED</span><span class="pill">LED para carro</span><span class="pill">Tela chanfrada de shopping</span><span class="pill">Telas curvas e flexíveis</span></div></div>
     </section>
 
     <section class="diferenciais section light" id="diferenciais">
       <div class="section-meta mono"><span>03 / DIFERENCIAIS</span><span>QUALIDADE DE DENTRO PARA FORA</span></div>
-      <div class="section-heading"><h2 data-reveal>O que você vê começa<br/>no que você <em>não vê.</em></h2></div>
-      <div class="diff">${wu.map(([a,e,t,r])=>`<article class="diff__item"><figure class="media media--small"><img src="${a}" alt="${t}" loading="lazy" /></figure><span class="diff__num">${e}</span><h3>${t}</h3><p>${r}</p></article>`).join("")}</div>
+      <div class="section-heading"><h2 data-reveal>O que você vê começa<br/>onde você <em>não vê.</em></h2></div>
+      <div class="diff">${wu.map(([a, e, t, r]) => `<article class="diff__item">${renderPhoto({ src: a, alt: e === "01" ? "Produção de estruturas: operador executando soldagem" : e === "02" ? "Ilustração da estrutura traseira de um painel de LED, com perfis internos de alumínio e acabamento externo preto" : e === "05" ? "Tela de LED integrada ao ambiente de home cinema" : t, caption: e === "02" ? "Imagem ilustrativa" : e === "05" ? "Integração ao ambiente" : undefined, position: e === "01" ? "50% 65%" : e === "05" ? "50% 20%" : "50% 50%" }, "media media--small")}<span class="diff__num">${e}</span><h3>${t}</h3><p>${r}</p></article>`).join("")}</div>
+      <div class="finish-examples"><div class="finish-examples__head"><h3>Um acabamento para cada projeto.</h3><p>Borda aparente, sem borda aparente ou revestimento em ACM: o acabamento acompanha o seu projeto. Veja aplicações reais e toque na foto para ampliar.</p></div>${renderPhotoCarousel(
+        "finish-track",
+        "Opções de acabamento",
+        [
+          {
+            src: "/assets/images/residencial/home-cinema.jpg",
+            caption: "Tela integrada ao ambiente · Home cinema",
+            position: "50% 20%",
+          },
+          {
+            src: "/assets/images/acervo/slim-motion-piscina.jpg",
+            caption: "Borda aparente · Slim Motion IGUI Conceito",
+            position: "50% 12%",
+          },
+        ],
+      )}</div>
     </section>
 
     <section class="engineering" id="engenharia">
@@ -138,23 +338,71 @@
 
     <section class="process section light" id="processo"><div class="section-meta mono"><span>05 / UMA SOLUÇÃO COMPLETA</span><span>UM SÓ TIME. TODAS AS ETAPAS.</span></div><div class="section-heading"><h2 data-reveal>Você imagina.<br/><em>A gente realiza.</em></h2><p data-reveal>Sem procurar um fornecedor para cada etapa. Do desenvolvimento ao pós-venda, assumimos a responsabilidade pelo resultado.</p></div><div class="process-track"><div class="process-track-line" aria-hidden="true"></div>${[["Escutamos","Objetivo, ambiente, medidas e necessidades. Tudo começa entendendo o seu projeto."],["Desenvolvemos","Projeto e proposta personalizados. Visita técnica quando necessária."],["Fabricamos & instalamos","Produção própria, montagem, configuração completa e orientação de uso."],["Continuamos por perto","Suporte técnico e acompanhamento pós-venda. A entrega não é o fim da conversa."]].map(([a,e],t)=>`<article data-reveal><span class="process-node mono">0${t+1}</span><h3>${a}</h3><p>${e}</p></article>`).join("")}</div><div class="process-banner"><span class="mono">NÃO VENDEMOS APENAS EQUIPAMENTOS.</span><p>Entregamos <strong>segurança para o seu projeto.</strong></p>${Xt}</div></section>
 
-    <section class="cases section" id="cases"><div class="section-meta mono"><span>06 / FORA DA SIMULAÇÃO</span><span>PROJETOS ALMO RAEL</span></div><div class="section-heading"><h2 data-reveal>O nosso trabalho<br/>acontece no<br/><em>mundo real.</em></h2><p data-reveal>Os efeitos desta página são uma experiência digital. Nosso portfólio é feito de instalações reais — com medidas, ambientes e desafios reais.</p></div>${Su.map(a=>`<article class="case"><figure class="media case__media"><img class="${a.top?"img--top":""}" src="${a.img}" alt="${a.title}" loading="lazy" /></figure><div class="case__body"><span class="case__brand">${a.brand}</span><h3>${a.title}</h3><span class="case__type">${a.type}</span><p>${a.copy}</p></div></article>`).join("")}</section>
+    <section class="cases section" id="cases"><div class="section-meta mono"><span>06 / FORA DA SIMULAÇÃO</span><span>PROJETOS ALMO RAEL</span></div><div class="section-heading"><h2 data-reveal>O nosso trabalho<br/>acontece no<br/><em>mundo real.</em></h2><p data-reveal>Instalações reais da Almo Rael: espaços residenciais, ambientes de marca, mostras e projetos especiais, com soluções desenvolvidas para cada contexto.</p></div>${Su.map((a) => `<article class="case"><figure class="media case__media"><img class="${a.top ? "img--top" : ""}" src="${a.img}" alt="${a.title}" loading="lazy" /></figure><div class="case__body"><span class="case__brand">${a.brand}</span><h3>${a.title}</h3><span class="case__type">${a.type}</span><p>${a.copy}</p></div></article>`).join("")}<div class="portfolio-grid">${[
+      {
+        src: "/assets/images/acervo/mastercasa-piscina.jpeg",
+        brand: "MASTERCASA 2025",
+        title: "Espaço Rodolfo",
+        copy: "Tela de LED outdoor integrada ao espaço de piscina e lazer.",
+        position: "50% 40%",
+      },
+      {
+        src: "/assets/images/acervo/mastercasa-home-cinema.jpeg",
+        brand: "MASTERCASA",
+        title: "Espaço Patrick Siqueira",
+        copy: "Home cinema com tela de LED no projeto de interiores.",
+        position: "50% 50%",
+      },
+      {
+        src: "/assets/images/acervo/dw-2025.jpg",
+        brand: "DW! 2025",
+        title: "Semana Design · Casa Shopping",
+        copy: "Tecnologia LED presente no espaço da semana de design.",
+        position: "50% 39%",
+      },
+      {
+        src: "/assets/images/acervo/casa-cor-reenquadrada.jpg",
+        brand: "CASA COR",
+        title: "Sophia Abraham",
+        copy: "Tela touch integrada ao ambiente do projeto.",
+        position: "50% 25%",
+      },
+    ]
+      .map(
+        (photo) =>
+          `<article class="portfolio-card">${renderPhoto({ src: photo.src, alt: photo.brand + " · " + photo.title, position: photo.position }, "media")}<div class="portfolio-card__body"><span class="portfolio-card__eyebrow mono">${photo.brand}</span><h3>${photo.title}</h3><p>${photo.copy}</p></div></article>`,
+      )
+      .join(
+        "",
+      )}</div></section>
 
-    <section class="faq section light" id="duvidas"><div class="section-meta mono"><span>07 / SEM PONTAS SOLTAS</span><span>PERGUNTAS FREQUENTES</span></div><div class="faq-layout"><div><h2 data-reveal>Boa tecnologia.<br/><em>Decisão tranquila.</em></h2><p>Respostas claras para o próximo passo.</p></div><div class="faq-list">${Au.map(([a,e],t)=>`<details class="faq-item"><summary><span class="mono">0${t+1}</span><h3>${a}</h3><span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>${e}</p></div></details>`).join("")}</div></div></section>
+    <section class="faq section light" id="duvidas"><div class="section-meta mono"><span>07 / SEM PONTAS SOLTAS</span><span>PERGUNTAS FREQUENTES</span></div><div class="faq-layout"><div><h2 data-reveal>Boa tecnologia.<br/><em>Decisão tranquila.</em></h2><p>Respostas claras para o próximo passo.</p></div><div class="faq-list">${Au.map(([a, e], t) => `<details class="faq-item"><summary><span class="mono">0${t + 1}</span><h3>${a}</h3><span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-answer"><p>${e}</p></div></details>`).join("")}</div></div></section>
 
-    <section class="contact section" id="contato"><div class="section-meta mono"><span>08 / SEU PROJETO COMEÇA AQUI</span><span>FALE DIRETO COM A FÁBRICA</span></div><div class="contact-layout"><div class="contact-copy"><span class="eyebrow mono"><span class="status-dot"></span> VAMOS CRIAR ALGO EXTRAORDINÁRIO?</span><h2 data-reveal>Seu espaço<br/>tem potencial.<br/><em>Vamos acender?</em></h2><p>Conte a sua ideia. Nossa equipe vai ajudar a encontrar a solução de LED ideal para o seu ambiente.</p><a class="button button-red magnetic" href="${ys}" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp ${Xt}</a><div class="direct-contacts"><a href="tel:+552126685096"><span class="mono">TELEFONE</span>(21) 2668-5096 ${Xt}</a><a href="mailto:vendas@almorael.com.br"><span class="mono">E-MAIL</span>vendas@almorael.com.br ${Xt}</a></div><p class="contact-reassurance mono">DESENVOLVIMENTO · FABRICAÇÃO · INSTALAÇÃO · PÓS-VENDA</p></div><form class="form" id="form-orcamento" novalidate>
+    <section class="contact section" id="contato"><div class="section-meta mono"><span>08 / SEU PROJETO COMEÇA AQUI</span><span>FALE DIRETO COM A FÁBRICA</span></div><div class="contact-layout"><div class="contact-copy"><span class="eyebrow mono"><span class="status-dot"></span> VAMOS CRIAR ALGO EXTRAORDINÁRIO?</span><h2 data-reveal>Seu espaço<br/>tem potencial.<br/><em>Vamos acender?</em></h2><p>Conte a sua ideia. Nossa equipe vai ajudar a encontrar a solução de LED ideal para o seu ambiente.</p><a class="button button-red magnetic" href="${ys}" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp ${Xt}</a><div class="direct-contacts"><a href="tel:+552126685096"><span class="mono">TELEFONE</span>(21) 2668-5096 ${Xt}</a><a href="mailto:vendas@almorael.com.br"><span class="mono">E-MAIL</span>vendas@almorael.com.br ${Xt}</a></div><p class="contact-reassurance mono">DESENVOLVIMENTO · FABRICAÇÃO · INSTALAÇÃO · PÓS-VENDA</p></div><form class="form form--single" id="form-orcamento" action="https://formsubmit.co/vendas@almorael.com.br" method="POST">
       <div class="form__head"><p class="form__title">ORÇAMENTO PERSONALIZADO</p><p class="form__intro">Conte sobre o seu projeto.</p></div>
-      <div class="form__progress" aria-hidden="true"><div class="form__bar"><span class="form__bar-fill"></span></div><div class="form__steps"><span class="form__step is-active" data-step="1">1</span><span class="form__step" data-step="2">2</span><span class="form__step" data-step="3">3</span></div></div>
-      <div class="form__panels">
-        <fieldset class="form__panel is-active" data-panel="1"><h4 class="form__panel-title">Quem é você?</h4><div class="form__grid"><label><span>Seu nome *</span><input type="text" name="name" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?" required /></label><label><span>E-mail *</span><input type="email" name="email" autocomplete="email" maxlength="180" placeholder="voce@email.com" required /></label><label class="form__full"><span>Telefone / WhatsApp *</span><input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="(21) 99999-9999" title="Informe um telefone brasileiro válido com DDD." required /></label></div></fieldset>
-        <fieldset class="form__panel" data-panel="2"><h4 class="form__panel-title">Sobre o espaço</h4><div class="form__grid"><label><span>Seu perfil</span><select name="profile"><option value="">Selecione</option><option>Cliente residencial</option><option>Empresa / comércio</option><option>Arquiteto(a) / designer</option><option>Construtora / engenharia</option><option>Outro</option></select></label><label><span>Ambiente *</span><select name="environment" required><option value="">Selecione</option><option>Interno</option><option>Externo</option><option>Interno e externo</option></select></label><label><span>Altura estimada (m)</span><input type="number" name="height" min="0.1" step="0.01" placeholder="Ex.: 2,00" /></label><label><span>Largura estimada (m)</span><input type="number" name="width" min="0.1" step="0.01" placeholder="Ex.: 3,50" /></label><label class="form__full"><span>Bairro e cidade de instalação *</span><input type="text" name="location" autocomplete="address-level2" maxlength="160" placeholder="Ex.: Barra da Tijuca, Rio de Janeiro" required /></label></div></fieldset>
-        <fieldset class="form__panel" data-panel="3"><h4 class="form__panel-title">A solução</h4><div class="form__grid"><label class="form__full"><span>Solução desejada</span><select name="solution"><option value="">Ainda quero orientação</option><option>Tela residencial</option><option>Tela comercial</option><option>Totem / cavalete</option><option>Posto de combustíveis</option><option>Igreja / auditório</option><option>Projeto especial / solução exclusiva</option></select></label><label class="form__full"><span>Sua ideia</span><textarea name="message" rows="3" maxlength="2500" placeholder="Conte sobre o espaço e o que você quer realizar."></textarea></label></div></fieldset>
+      <input type="hidden" name="_subject" value="Solicitação de orçamento — Almo Rael" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_url" value="https://edsantos93.github.io/almo-rael/" />
+      <label class="form__honeypot" aria-hidden="true">Website<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+      <div class="form__grid">
+        <label><span>Seu nome *</span><input type="text" name="name" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?" required /></label>
+        <label><span>Telefone / WhatsApp *</span><input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="(21) 99999-9999" title="Informe um telefone brasileiro válido com DDD." required /></label>
+        <label class="form__full"><span>E-mail *</span><input type="email" name="email" autocomplete="email" maxlength="180" placeholder="voce@email.com" required /></label>
+        <label><span>Bairro da instalação *</span><input type="text" name="neighborhood" autocomplete="address-level3" maxlength="100" placeholder="Ex.: Barra da Tijuca" required /></label>
+        <label><span>Cidade da instalação *</span><input type="text" name="city" autocomplete="address-level2" maxlength="100" placeholder="Ex.: Rio de Janeiro / RJ" required /></label>
+        <label class="form__full"><span>Aplicação da tela *</span><select name="application" required><option value="">Selecione a aplicação</option><option>Piscina / área de lazer</option><option>Home cinema / sala</option><option>Área gourmet / varanda</option><option>Auditório</option><option>Fachada</option><option>Vitrine / estabelecimento</option><option>Totem</option><option>Projeto especial</option><option>Outros / preciso de orientação</option></select></label>
+        <label><span>Altura aproximada (m)</span><input type="number" name="height" min="0.1" max="1000" step="0.01" placeholder="Opcional · ex.: 2,00" /></label>
+        <label><span>Largura aproximada (m)</span><input type="number" name="width" min="0.1" max="1000" step="0.01" placeholder="Opcional · ex.: 3,50" /></label>
+        <label class="form__full"><span>Conte um pouco sobre a sua ideia</span><textarea name="message" rows="3" maxlength="2500" placeholder="Opcional: ambiente, medidas ou o que você quer realizar."></textarea></label>
       </div>
-      <div class="form__nav"><button type="button" class="form__back" hidden>← Voltar</button><button type="button" class="button button-red form__next">Continuar ${kn}</button><button type="submit" class="button button-dark form__submit" hidden>Continuar no WhatsApp ${kn}</button></div>
-      <p class="form__hint">Seus dados serão incluídos em uma mensagem. O WhatsApp será aberto para você revisar e enviar.</p>
-      <p class="form__error" id="form-error" role="alert" hidden>Revise os campos obrigatórios e informe um telefone brasileiro válido com DDD.</p>
+      <div class="form__actions"><button type="submit" name="channel" value="email" class="button button-red">Enviar solicitação de orçamento ${kn}</button><button type="submit" name="channel" value="whatsapp" class="button button-dark">Continuar no WhatsApp ${Xt}</button></div>
+      <p class="form__hint">* Campos obrigatórios. Envie sua solicitação por e-mail diretamente à nossa equipe ou revise a mensagem no WhatsApp antes de enviar.</p>
+      <p class="form__privacy">Seus dados serão usados para responder à solicitação. O envio por e-mail é processado pelo <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a>.</p>
+      <p class="form__status" role="status" aria-live="polite"></p>
     </form></div></section>
+  <section class="evolution section light" id="evolucao" aria-labelledby="evolution-heading"><div class="section-meta mono"><span>SEMPRE EM MOVIMENTO</span><span>PESQUISA · APRENDIZADO · EVOLUÇÃO</span></div><div class="section-heading"><h2 id="evolution-heading" data-reveal>A próxima ideia<br/>começa com <em>curiosidade.</em></h2><p data-reveal>Do Rio de Janeiro para projetos em todo o Brasil. Um olhar atento ao mundo para desenvolver soluções que fazem sentido no seu espaço.</p></div><div class="evolution-visit">${renderPhoto({ src: "/assets/images/acervo/isle-china.jpg", alt: "Feira de tecnologia LED ISLE, na China", position: "50% 50%" }, "media")}<div><span class="mono">ISLE · CHINA</span><h3>Repertório que atravessa fronteiras.</h3><p>Registro do acervo da Almo Rael em uma feira internacional de tecnologia LED. Pesquisa e contato com novas aplicações ampliam as possibilidades dos projetos desenvolvidos no Brasil.</p></div></div><div class="evolution-grid"><article><span class="mono">01 / REPERTÓRIO</span><h3>Olhar para o mundo.</h3><p>Viagens e feiras internacionais ampliam o contato com novas tecnologias, materiais e possibilidades para o LED.</p></article><article><span class="mono">02 / APRENDIZADO</span><h3>Aprender para criar.</h3><p>Pesquisa e troca de conhecimento alimentam o desenvolvimento e a evolução contínua das nossas soluções.</p></article><article><span class="mono">03 / FABRICAÇÃO BRASILEIRA</span><h3>Trazer para o seu projeto.</h3><p>Desenvolvimento e fabricação própria no Rio de Janeiro, com instalação e suporte para atender todo o território nacional.</p></article></div></section>
   </main>
   <footer class="footer"><div class="footer-top"><a class="brand" href="#inicio" aria-label="Almo Rael — início">${ta}</a><span>Tecnologia com propósito.<br/>Design com presença.</span><div class="footer-social"><a href="https://www.instagram.com/almorael/" target="_blank" rel="noopener noreferrer">Instagram ${Xt}</a><a href="https://www.youtube.com/@almoraeltecnologiaedesign" target="_blank" rel="noopener noreferrer">YouTube ${Xt}</a></div></div><div class="footer-bottom mono"><span>© ${new Date().getFullYear()} ALMO RAEL TECNOLOGIA & DESIGN</span><span>VENDA DE SOLUÇÕES PERSONALIZADAS · NÃO REALIZAMOS LOCAÇÃO</span><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
   <a class="floating-contact" href="${ys}" target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp da Almo Rael"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8c-1.4 0-2.7-.35-3.8-1L4 20l1.4-4.2a8 8 0 1 1 14.6-4.3Z" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 8c1 4 3 6 7 7" stroke="currentColor" stroke-width="1.5"/></svg><span>Vamos conversar</span>${Xt}</a>
-`;xu();
+`;
+xu();
