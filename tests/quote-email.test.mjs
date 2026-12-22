@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   QUOTE_EMAIL_ENDPOINT,
+  QUOTE_EMAIL_SUBJECT,
   quoteEmailPayload,
   sendQuoteEmail,
 } from "../src/interactions.js";
@@ -10,14 +11,11 @@ const quoteData = (overrides = {}) =>
   new Map(
     Object.entries({
       name: "  Pessoa de teste  ",
-      email: "  teste@example.test  ",
       phone: "(21) 90000-0000",
       neighborhood: "Bairro de teste",
       city: "Cidade de teste",
       application: "Piscina / área de lazer",
-      height: "1.50",
-      width: "3.20",
-      message: "Imagem azul & vermelha?\nMedidas a confirmar #1",
+      message: "Imagem azul & vermelha?\nQuero orientação #1",
       company_website: "",
       ...overrides,
     }),
@@ -34,15 +32,13 @@ test("email payload retains contact and installation information", () => {
   const payload = quoteEmailPayload(data);
 
   assert.equal(payload.name, "Pessoa de teste");
-  assert.equal(payload.email, "teste@example.test");
   assert.equal(payload["Telefone / WhatsApp"], data.get("phone"));
   assert.equal(payload["Bairro da instalação"], data.get("neighborhood"));
   assert.equal(payload["Cidade da instalação"], data.get("city"));
   assert.equal(payload["Aplicação da tela"], data.get("application"));
-  assert.match(payload["Altura aproximada"], /1\.50/);
-  assert.match(payload["Largura aproximada"], /3\.20/);
   assert.ok(payload.message.includes(data.get("message")));
-  assert.equal(payload._subject, "Solicitação de orçamento — Almo Rael");
+  assert.equal(QUOTE_EMAIL_SUBJECT, "Novo pedido de orçamento // LP Almo Rael");
+  assert.equal(payload._subject, QUOTE_EMAIL_SUBJECT);
   assert.equal(payload._template, "table");
   assert.equal(payload._url, "https://edsantos93.github.io/almo-rael/");
   assert.equal(payload._honey, "");
@@ -50,17 +46,31 @@ test("email payload retains contact and installation information", () => {
   assert.equal(Object.hasOwn(payload, "_autoresponse"), false);
 });
 
-test("email payload accepts browser FormData and optional dimensions", () => {
+test("email payload accepts browser FormData and an optional description", () => {
   const data = new FormData();
-  for (const [name, value] of quoteData({ height: "", width: "", message: "" }))
+  for (const [name, value] of quoteData({ message: "" }))
     data.append(name, value);
 
   const payload = quoteEmailPayload(data);
   assert.equal(payload.name, "Pessoa de teste");
-  assert.equal(payload.email, "teste@example.test");
-  assert.match(payload["Altura aproximada"], /definir/i);
-  assert.match(payload["Largura aproximada"], /definir/i);
   assert.ok(payload.message.trim().length > 0);
+});
+
+test("legacy email and dimensions cannot leak into the email payload", () => {
+  const data = quoteData({
+    email: "legacy-hidden@example.test",
+    height: "7.37",
+    width: "9.91",
+  });
+  const payload = quoteEmailPayload(data);
+  const serialized = JSON.stringify(payload);
+
+  for (const key of ["email", "height", "width"]) {
+    assert.equal(Object.hasOwn(payload, key), false, `${key} key leaked`);
+    assert.equal(serialized.includes(data.get(key)), false, `${key} value leaked`);
+  }
+  assert.equal(Object.hasOwn(payload, "Altura aproximada"), false);
+  assert.equal(Object.hasOwn(payload, "Largura aproximada"), false);
 });
 
 test("email submission sends one JSON POST with an abort signal and no cookies", async () => {

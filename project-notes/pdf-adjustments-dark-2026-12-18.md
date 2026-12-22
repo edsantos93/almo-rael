@@ -38,6 +38,8 @@ O arquivo com nome “ABF almoço final de ano Rubaiyat Hotel” não prova part
 
 A pedido expresso do usuário, “Para sua casa” passou a seguir o mesmo formato dos cards comercial e de projetos: tags `Indoor`, `Outdoor` e `Soluções exclusivas`, seguidas pela frase “Telas sob medida para cada ambiente.”. Essa orientação substitui a apresentação detalhada dos textos residenciais preservada na primeira aplicação do PDF. Fotos, carrossel e demais cards permanecem iguais.
 
+Em 22/12/2026, o usuário simplificou os campos do formulário, removendo e-mail, altura e largura. A orientação posterior substitui esses campos do item 17. O novo estado está em [ajustes do formulário](form-simplification-2026-12-22.md).
+
 ## Backup e validação
 
 - Backup anterior à reaplicação: branch remota `backup/escura-antes-ajustes-pdf-2026-12-18`, commit `430521c9af6d933a18a2920d02502510943ee5c2`. Backups da versão clara e pré-acervo mantidos.

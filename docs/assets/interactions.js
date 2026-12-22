@@ -27,12 +27,9 @@ export function quoteMessage(data) {
     "",
     `Nome: ${value("name")}`,
     `Telefone / WhatsApp: ${value("phone")}`,
-    `E-mail: ${value("email")}`,
     `Bairro: ${value("neighborhood")}`,
     `Cidade: ${value("city")}`,
     `Aplicação: ${value("application")}`,
-    `Altura aproximada: ${value("height") ? `${value("height")} m` : "A definir"}`,
-    `Largura aproximada: ${value("width") ? `${value("width")} m` : "A definir"}`,
     `Sobre o projeto: ${value("message") || "Gostaria de orientação da equipe."}`,
   ].join("\n");
 }
@@ -44,20 +41,18 @@ export function quoteWhatsAppDestination(data) {
 
 export const QUOTE_EMAIL_ENDPOINT =
   "https://formsubmit.co/ajax/vendas@almorael.com.br";
+export const QUOTE_EMAIL_SUBJECT = "Novo pedido de orçamento // LP Almo Rael";
 
 export function quoteEmailPayload(data) {
   const value = (name) => String(data.get(name) ?? "").trim();
   return {
     name: value("name"),
-    email: value("email"),
     "Telefone / WhatsApp": value("phone"),
     "Bairro da instalação": value("neighborhood"),
     "Cidade da instalação": value("city"),
     "Aplicação da tela": value("application"),
-    "Altura aproximada": value("height") ? `${value("height")} m` : "A definir",
-    "Largura aproximada": value("width") ? `${value("width")} m` : "A definir",
     message: value("message") || "Gostaria de orientação da equipe.",
-    _subject: "Solicitação de orçamento — Almo Rael",
+    _subject: QUOTE_EMAIL_SUBJECT,
     _template: "table",
     _url: "https://edsantos93.github.io/almo-rael/",
     _honey: value("company_website"),
